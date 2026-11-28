@@ -1,0 +1,1593 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>语感坐标 · 你的思维认知适合学哪种小语种？</title>
+<meta name="description" content="24 道情景题，测出你的思维认知类型，匹配最适合你的小语种。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>
+:root{
+  --bg:#fff9f0; --bg2:#fef3e2; --card:#ffffff; --card2:#fffdf9;
+  --ink:#2d2420; --ink2:#6b5d55; --mute:#a2958c; --faint:#c9bdb4;
+  --coral:#ff6b5b; --amber:#ffa62b; --mint:#2ec4a6; --sky:#4a9df0; --grape:#9b6dff; --rose:#ff7aa2;
+  --line:rgba(45,36,32,.09); --line2:rgba(45,36,32,.055);
+  --sh:0 6px 20px -10px rgba(45,36,32,.18), 0 2px 6px -3px rgba(45,36,32,.08);
+  --sh-lg:0 18px 44px -22px rgba(45,36,32,.28);
+  --r:20px; --r-sm:14px;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  --num:"DIN Alternate","Avenir Next",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--sans);color:var(--ink);line-height:1.65;background:var(--bg);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(60% 40% at 8% 0%,rgba(255,166,43,.16),transparent 70%),
+    radial-gradient(50% 35% at 95% 8%,rgba(155,109,255,.13),transparent 72%),
+    radial-gradient(45% 30% at 50% 100%,rgba(46,196,166,.12),transparent 70%);
+}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px;position:relative;z-index:1}
+.page{display:none}
+.page.on{display:block;animation:pop .45s cubic-bezier(.22,.9,.28,1)}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-10px) rotate(3deg)}}
+@keyframes wiggle{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.55}50%{transform:scale(1.14);opacity:.85}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes drawIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+@keyframes barGrow{from{width:0}}
+
+/* ---------- topbar ---------- */
+.topbar{display:flex;align-items:center;gap:10px;padding:16px 0 14px}
+.logo{width:38px;height:38px;flex:none;filter:drop-shadow(0 3px 6px rgba(255,107,91,.3))}
+.brand{font-size:16px;font-weight:800;letter-spacing:.02em}
+.brand i{font-style:normal;color:var(--coral)}
+.brand em{font-style:normal;display:block;font-size:10px;font-weight:600;color:var(--mute);letter-spacing:.08em;margin-top:-2px}
+.step{margin-left:auto;font-size:11px;font-weight:700;color:var(--coral);background:rgba(255,107,91,.1);padding:5px 12px;border-radius:20px;white-space:nowrap}
+footer{text-align:center;color:var(--faint);font-size:11px;padding:26px 0 36px;line-height:1.9}
+
+/* ---------- buttons ---------- */
+.btn{font-family:inherit;border:0;cursor:pointer;transition:.2s;border-radius:50px;font-weight:800}
+.btn:focus-visible,.opt:focus-visible,summary:focus-visible,.rv:focus-visible,.spk:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.btn.primary{
+  background:linear-gradient(120deg,#ff8a5b,#ff6b5b 45%,#ff5a8a);color:#fff;padding:16px 40px;font-size:16px;
+  box-shadow:0 12px 26px -10px rgba(255,107,91,.65),inset 0 1px 0 rgba(255,255,255,.3);letter-spacing:.02em;
+}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 18px 32px -12px rgba(255,107,91,.75)}
+.btn.primary:active{transform:translateY(0) scale(.985)}
+.btn.ghost{background:#fff;color:var(--ink2);border:1.5px solid var(--line);padding:13px 24px;font-size:14px}
+.btn.ghost:hover{border-color:var(--coral);color:var(--coral);transform:translateY(-1px)}
+.btn.mini{padding:9px 16px;font-size:12.5px;border-radius:30px}
+
+/* ---------- landing ---------- */
+.hero{text-align:center;padding:8px 0 4px}
+.hero-art{position:relative;height:170px;margin:0 auto 18px;max-width:420px}
+.hero-art .orb{position:absolute;border-radius:50%;filter:blur(1px)}
+.badge{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1.5px solid rgba(255,166,43,.35);color:#c47a10;font-size:12px;font-weight:800;padding:6px 14px;border-radius:30px;box-shadow:0 4px 12px -6px rgba(255,166,43,.5);margin-bottom:16px}
+.badge svg{width:14px;height:14px}
+h1{font-size:clamp(26px,6.2vw,42px);line-height:1.3;font-weight:900;letter-spacing:-.02em}
+h1 .hl{position:relative;color:var(--coral);white-space:nowrap}
+h1 .hl::after{content:"";position:absolute;left:-2px;right:-2px;bottom:2px;height:10px;background:rgba(255,166,43,.32);border-radius:4px;z-index:-1}
+.lede{font-size:14.5px;color:var(--ink2);max-width:480px;margin:14px auto 0;line-height:1.9}
+.lede b{color:var(--ink);font-weight:800}
+.facts{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:22px 0 26px}
+.fact{display:flex;align-items:center;gap:6px;background:#fff;border:1.5px solid var(--line);border-radius:30px;padding:8px 15px;font-size:12.5px;font-weight:700;color:var(--ink2);box-shadow:0 3px 10px -6px rgba(45,36,32,.25)}
+.fact svg{width:15px;height:15px;flex:none}
+.fact b{color:var(--ink);font-weight:900}
+
+/* axis cards */
+.axis-title{text-align:center;font-size:13px;font-weight:800;color:var(--mute);letter-spacing:.06em;margin:34px 0 14px;display:flex;align-items:center;gap:10px;justify-content:center}
+.axis-title::before,.axis-title::after{content:"";height:1px;width:44px;background:var(--line)}
+.axgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:640px){.axgrid{grid-template-columns:repeat(2,1fr)}}
+.axbox{background:#fff;border-radius:var(--r-sm);padding:16px 14px 14px;border:1.5px solid var(--line);box-shadow:var(--sh);position:relative;overflow:hidden;transition:.25s}
+.axbox:hover{transform:translateY(-3px);box-shadow:var(--sh-lg)}
+.axbox .ico{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;margin-bottom:10px;background:var(--cbg)}
+.axbox .ico svg{width:19px;height:19px}
+.axbox .code{position:absolute;top:14px;right:12px;font-size:9.5px;font-weight:800;color:var(--cf);opacity:.65;letter-spacing:.08em}
+.axbox .nm{font-size:14.5px;font-weight:900;margin-bottom:3px;letter-spacing:-.01em}
+.axbox .en{font-size:9.5px;font-weight:700;color:var(--faint);letter-spacing:.04em;margin-bottom:7px;line-height:1.3}
+.axbox .ds{font-size:11.5px;color:var(--mute);line-height:1.6}
+.axbox .bar{height:3px;border-radius:2px;background:var(--cf);margin-top:11px;opacity:.85}
+
+/* ---------- quiz ---------- */
+.qhead{display:flex;align-items:center;gap:10px;margin:4px 0 10px}
+.qhead .sec{font-size:11.5px;font-weight:800;color:var(--coral);background:rgba(255,107,91,.1);padding:4px 12px;border-radius:20px;white-space:nowrap}
+.qhead .cnt{margin-left:auto;font-size:12px;font-weight:700;color:var(--mute)}
+.qhead .cnt b{font-size:20px;color:var(--ink);font-family:var(--num)}
+.pbar{height:9px;background:rgba(45,36,32,.07);border-radius:10px;overflow:hidden;margin-bottom:18px;position:relative}
+.pbar i{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,#ffa62b,#ff6b5b 60%,#ff7aa2);transition:width .45s cubic-bezier(.3,.9,.3,1);box-shadow:0 0 12px rgba(255,107,91,.5)}
+.qcard{background:#fff;border-radius:var(--r);padding:26px 24px 22px;box-shadow:var(--sh-lg);border:1.5px solid rgba(255,255,255,.9);position:relative}
+.qcard::before{content:"";position:absolute;top:0;left:24px;right:24px;height:4px;border-radius:0 0 6px 6px;background:linear-gradient(90deg,var(--qc,#ffa62b),var(--qc2,#ff6b5b))}
+.qnum{font-size:11px;font-weight:800;color:var(--mute);letter-spacing:.08em;margin-bottom:9px}
+.qtext{font-size:clamp(17px,3vw,21px);font-weight:900;line-height:1.5;margin-bottom:6px;letter-spacing:-.01em}
+.qen{font-size:12px;color:var(--faint);line-height:1.5;margin-bottom:18px;font-style:italic}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;background:var(--card2);border:2px solid var(--line);border-radius:var(--r-sm);padding:14px 16px;font:inherit;font-size:14px;color:var(--ink2);cursor:pointer;transition:.18s;line-height:1.6;font-weight:600}
+.opt:hover{border-color:var(--qc,#ffa62b);background:#fff;transform:translateX(3px);box-shadow:0 6px 16px -10px rgba(45,36,32,.4)}
+.opt.sel{border-color:var(--qc,#ffa62b);background:linear-gradient(90deg,rgba(255,166,43,.09),rgba(255,107,91,.05));color:var(--ink);font-weight:800;box-shadow:0 8px 20px -12px rgba(255,107,91,.5)}
+.opt .kd{width:26px;height:26px;flex:none;border-radius:9px;background:rgba(45,36,32,.06);display:grid;place-items:center;font-size:12px;font-weight:900;color:var(--mute);margin-top:1px;transition:.18s;font-family:var(--num)}
+.opt.sel .kd{background:var(--qc,#ffa62b);color:#fff;transform:scale(1.08)}
+.opt .en{display:block;font-size:11px;color:var(--faint);font-weight:500;font-style:italic;margin-top:2px;line-height:1.45}
+.qnav{display:flex;align-items:center;gap:10px;margin-top:18px}
+.qnav .sp{flex:1}
+.progress-dots{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.progress-dots i{width:6px;height:6px;border-radius:50%;background:rgba(45,36,32,.12);transition:.25s}
+.progress-dots i.d{background:var(--mint)}
+.progress-dots i.n{background:var(--coral);transform:scale(1.5)}
+
+/* ---------- result ---------- */
+.rhero{background:linear-gradient(150deg,#fff4e6,#ffe9ee 60%,#f0f5ff);border-radius:26px;padding:26px 24px 22px;box-shadow:var(--sh-lg);border:1.5px solid #fff;position:relative;overflow:hidden;text-align:center;margin-bottom:16px}
+.rhero::before{content:"";position:absolute;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,166,43,.35),transparent 70%);top:-90px;right:-70px}
+.rhero::after{content:"";position:absolute;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(155,109,255,.22),transparent 70%);bottom:-80px;left:-60px}
+.rhero>*{position:relative}
+.flagwrap{font-size:56px;line-height:1;margin-bottom:6px;display:inline-block;animation:float 4s ease-in-out infinite;filter:drop-shadow(0 6px 14px rgba(45,36,32,.2))}
+.rname{font-size:clamp(30px,7vw,44px);font-weight:900;letter-spacing:-.03em;line-height:1.15}
+.rnat{font-size:13px;color:var(--ink2);margin-top:2px;font-weight:600}
+.rline{margin-top:12px;font-size:14.5px;font-weight:800;color:var(--ink);line-height:1.65;background:rgba(255,255,255,.7);border-radius:14px;padding:11px 16px;display:inline-block}
+.fitrow{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:18px}
+.ring{width:92px;height:92px;flex:none}
+.fitnum{font-size:38px;font-weight:900;color:var(--coral);line-height:1;font-family:var(--num);letter-spacing:-.03em}
+.fitlbl{font-size:10.5px;font-weight:800;color:var(--mute);letter-spacing:.06em;margin-top:3px}
+
+.sec-title{display:flex;align-items:center;gap:9px;margin:22px 0 11px;padding-left:2px}
+.sec-title .ic{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;flex:none;background:var(--tb)}
+.sec-title .ic svg{width:15px;height:15px}
+.sec-title .t{font-size:15px;font-weight:900;letter-spacing:-.01em}
+.sec-title .e{font-size:9.5px;font-weight:800;color:var(--faint);letter-spacing:.05em;margin-left:auto;text-transform:uppercase}
+
+.card{background:#fff;border-radius:var(--r);padding:18px 20px;box-shadow:var(--sh);border:1.5px solid #fff;margin-bottom:12px}
+/* ---------- 三段式解读 ---------- */
+.why-top{background:linear-gradient(135deg,#fff8ec,#ffeef2);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.why-top-t{font-size:11px;font-weight:900;letter-spacing:.06em;color:#c47a10;margin-bottom:6px}
+.why-top-d{font-size:13px;color:#4a3f38;line-height:1.85}
+.why-top-d b{color:#2d2420;font-weight:900}
+.why-card{border:1.5px solid var(--line2);border-radius:14px;padding:14px 16px;margin-bottom:10px;background:#fff;transition:.2s}
+.why-card:hover{border-color:rgba(255,166,43,.4);box-shadow:0 8px 20px -14px rgba(45,36,32,.4)}
+.why-card:last-of-type{margin-bottom:0}
+.why-card-h{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.why-tag{font-size:10px;font-weight:900;padding:2px 7px;border-radius:6px;letter-spacing:.04em}
+.why-name{font-size:14px;font-weight:900;color:#2d2420}
+.why-fit{margin-left:auto;font-size:11px;font-weight:900}
+.why-meter{height:6px;border-radius:4px;background:rgba(45,36,32,.07);overflow:hidden;margin-bottom:5px}
+.why-meter i{display:block;height:100%;border-radius:4px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.why-mine{font-size:11px;color:#a2958c;font-weight:700;margin-bottom:8px}
+.why-mine b{color:#4a3f38;font-weight:900}
+.why-body{font-size:12.8px;color:#4a3f38;line-height:1.85;margin-bottom:9px}
+.why-cite{font-size:11px;color:#8a7c73;line-height:1.75;background:#faf8f4;border-left:2.5px solid rgba(255,166,43,.5);border-radius:0 8px 8px 0;padding:8px 11px}
+.why-cite b{display:block;font-size:10.5px;color:#b3730f;font-weight:900;margin-bottom:2px}
+.why-warn{display:flex;gap:9px;align-items:flex-start;margin-top:12px;background:#fffaf0;border:1.5px dashed rgba(255,166,43,.45);border-radius:12px;padding:11px 13px;font-size:12px;color:#6b5d55;line-height:1.8}
+.why-warn b{color:#2d2420;font-weight:900}
+.ww-ic{flex:none;width:18px;height:18px;border-radius:50%;background:#ffa62b;color:#fff;font-size:12px;font-weight:900;display:grid;place-items:center;margin-top:1px}
+
+.whyrow{display:flex;gap:11px;font-size:13px;color:var(--ink2);line-height:1.8;margin-bottom:11px}
+.whyrow:last-child{margin-bottom:0}
+.whyrow .tag{flex:none;font-size:10px;font-weight:900;padding:2px 8px;border-radius:7px;height:20px;line-height:16px;margin-top:2px;letter-spacing:.02em}
+.whyrow b{color:var(--ink);font-weight:900}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+.cell{display:flex;gap:9px;align-items:baseline;background:var(--card2);border-radius:11px;padding:9px 12px;font-size:12px}
+.cell .k{font-size:10px;font-weight:800;color:var(--mute);flex:none;width:56px}
+.cell .v{font-weight:800;color:var(--ink);line-height:1.5}
+
+.radarwrap{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.radar{width:210px;max-width:100%;flex:none;margin:0 auto}
+.leg{flex:1;min-width:150px;display:flex;flex-direction:column;gap:9px}
+.lg{display:grid;grid-template-columns:14px 1fr auto;gap:8px;align-items:center;font-size:12px}
+.lg .dot{width:9px;height:9px;border-radius:50%;justify-self:center}
+.lg .nm{font-weight:700;color:var(--ink2)}
+.lg .vl{font-weight:900;font-family:var(--num);font-size:14px}
+.lgbar{grid-column:2/4;height:5px;border-radius:4px;background:rgba(45,36,32,.07);overflow:hidden;margin-top:-4px}
+.lgbar i{display:block;height:100%;border-radius:4px;width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+
+.typebox{display:flex;gap:13px;align-items:center}
+.typeico{width:50px;height:50px;flex:none;border-radius:16px;display:grid;place-items:center;font-size:22px;background:linear-gradient(140deg,#fff2d9,#ffe0e6);box-shadow:inset 0 1px 0 #fff}
+.typenm{font-size:16px;font-weight:900}
+.typeen{font-size:10px;font-weight:800;color:var(--faint);letter-spacing:.05em;margin:1px 0 5px}
+.typede{font-size:12.5px;color:var(--ink2);line-height:1.75}
+.rxlist{display:flex;flex-direction:column;gap:7px;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.rxlist div{display:flex;gap:8px;font-size:12.5px;color:var(--ink2);line-height:1.7;font-weight:600}
+.rxlist .ck{flex:none;color:var(--mint);font-weight:900}
+
+.phr{display:flex;flex-direction:column;gap:0}
+.phr .p{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.phr .p:last-child{border-bottom:0;padding-bottom:0}
+.phr .p:first-child{padding-top:0}
+.spk{width:40px;height:40px;flex:none;border-radius:50%;border:0;cursor:pointer;background:linear-gradient(140deg,#ffd79a,#ffb07a);display:grid;place-items:center;transition:.2s;box-shadow:0 6px 14px -8px rgba(255,138,91,.9)}
+.spk:hover{transform:scale(1.08);box-shadow:0 10px 18px -9px rgba(255,138,91,1)}
+.spk:active{transform:scale(.95)}
+.spk svg{width:18px;height:18px;fill:#7a3a12}
+.spk.playing{animation:wiggle .6s ease-in-out infinite;background:linear-gradient(140deg,#ff9b6b,#ff6b5b)}
+.spk.playing svg{fill:#fff}
+.phr .tx{flex:1;min-width:0}
+.phr .w{font-size:17px;font-weight:900;line-height:1.4}
+.phr .ipa{font-size:11px;color:var(--sky);font-weight:700;letter-spacing:.02em;margin:1px 0 1px}
+.phr .cn{font-size:12px;color:var(--mute);font-weight:600}
+
+.word{padding:11px 0;border-bottom:1px dashed var(--line)}
+.word:last-child{border-bottom:0;padding-bottom:0}
+.word:first-child{padding-top:0}
+.word .wt{font-size:17px;font-weight:900;color:var(--ink)}
+.word .wm{font-size:11.5px;color:var(--coral);font-weight:800;margin:2px 0 4px}
+.word .wy{font-size:12.5px;color:var(--ink2);line-height:1.8}
+
+.plan{list-style:none;display:flex;flex-direction:column;gap:11px}
+.plan li{display:flex;gap:11px;font-size:12.5px;color:var(--ink2);line-height:1.75}
+.plan .d{flex:none;min-width:34px;height:22px;border-radius:8px;background:linear-gradient(140deg,#e6f0ff,#d8e6ff);color:#2d6bb5;font-size:10px;font-weight:900;display:grid;place-items:center;margin-top:1px}
+
+.fric .f{display:flex;gap:9px;font-size:12.5px;color:var(--ink2);line-height:1.75;margin-bottom:9px}
+.fric .f:last-of-type{margin-bottom:0}
+.fric .f .b{flex:none;width:6px;height:6px;border-radius:50%;background:var(--amber);margin-top:8px}
+.transfer{margin-top:12px;padding:11px 13px;background:linear-gradient(120deg,#eefbf7,#e8f7f3);border-radius:12px;font-size:12px;color:#1f6b5c;line-height:1.8;font-weight:600}
+.transfer b{display:block;font-size:10px;font-weight:900;letter-spacing:.05em;margin-bottom:3px;color:#14907a}
+
+.rank{display:flex;flex-direction:column;gap:0}
+.rk{display:grid;grid-template-columns:20px 68px 1fr 34px;gap:9px;align-items:center;padding:6px 0;font-size:11.5px}
+.rk .i{font-weight:800;color:var(--faint);font-size:10px;font-family:var(--num)}
+.rk .n{font-weight:800;display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden}
+.rk .n span{font-size:14px}
+.rk .b{height:6px;border-radius:4px;background:rgba(45,36,32,.06);overflow:hidden}
+.rk .b i{display:block;height:100%;border-radius:4px;width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.rk .p{text-align:right;font-weight:800;color:var(--mute);font-size:10.5px;font-family:var(--num)}
+.rk.me{background:linear-gradient(90deg,rgba(255,107,91,.1),rgba(255,166,43,.05));margin:3px -8px;padding:8px;border-radius:10px}
+.rk.me .n,.rk.me .i,.rk.me .p{color:var(--coral)}
+.rnote{font-size:10.5px;color:var(--faint);line-height:1.7;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+
+.alt{display:flex;flex-direction:column;gap:9px}
+.altcard{display:flex;gap:11px;align-items:center;background:var(--card2);border-radius:13px;padding:11px 13px}
+.altcard .fl{font-size:24px;flex:none}
+.altcard .nn{font-size:13.5px;font-weight:900}
+.altcard .dd{font-size:11px;color:var(--mute);line-height:1.6;margin-top:1px}
+.altcard .sc{margin-left:auto;font-size:13px;font-weight:900;color:var(--mint);flex:none;font-family:var(--num)}
+
+/* ---------- share card ---------- */
+.sharecard{background:#fff;border-radius:24px;padding:20px;box-shadow:var(--sh-lg);border:1.5px solid #fff;margin-top:6px}
+.sharecard canvas{width:100%;height:auto;border-radius:16px;display:block;box-shadow:0 10px 30px -16px rgba(45,36,32,.4)}
+.shareacts{display:flex;gap:9px;margin-top:14px}
+.shareacts .btn{flex:1;padding:13px 8px;font-size:13.5px}
+
+.acts{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:18px 0 8px}
+.acts .btn{width:100%;padding:13px 6px;font-size:13px}
+details{background:#fff;border-radius:var(--r-sm);padding:14px 17px;font-size:12px;color:var(--ink2);line-height:1.85;box-shadow:var(--sh);border:1.5px solid #fff}
+summary{cursor:pointer;font-size:12.5px;font-weight:900;color:var(--ink);list-style:none;display:flex;align-items:center;gap:8px}
+summary::-webkit-details-marker{display:none}
+summary .arw{width:18px;height:18px;border-radius:50%;background:rgba(255,107,91,.12);color:var(--coral);display:grid;place-items:center;font-size:11px;font-weight:900;transition:.2s}
+details[open] summary .arw{transform:rotate(90deg)}
+details .dc{margin-top:12px;padding-top:11px;border-top:1px dashed var(--line)}
+details p+p{margin-top:8px}
+details .ref{font-size:10.5px;color:var(--faint);line-height:1.9;margin-top:9px}
+
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,16px);background:var(--ink);color:#fff;padding:11px 22px;border-radius:30px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:.26s;z-index:99;box-shadow:0 12px 28px -12px rgba(0,0,0,.5);white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.resume{margin-top:18px;display:flex;align-items:center;gap:10px;background:#fff;border:1.5px dashed rgba(255,166,43,.5);border-radius:var(--r-sm);padding:12px 16px;font-size:13px;font-weight:700}
+.resume .btn{margin-left:auto}
+
+@media(max-width:480px){
+  .wrap{padding:0 14px}
+  .qcard{padding:22px 17px 18px}
+  .acts{grid-template-columns:1fr}
+  .shareacts{flex-direction:column}
+  .radar{width:190px}
+  .fact{font-size:11.5px;padding:7px 12px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ============ LANDING ============ -->
+<section id="landing" class="page on">
+  <div class="topbar">
+    <svg class="logo" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+      <circle cx="20" cy="20" r="18" fill="url(#lg1)"/>
+      <path d="M20 20L29 11M20 20L11 27M20 20L28 27" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".9"/>
+      <circle cx="20" cy="20" r="4.4" fill="#fff"/>
+      <circle cx="29" cy="11" r="2.6" fill="#fff" opacity=".95"/>
+      <circle cx="11" cy="27" r="2.2" fill="#fff" opacity=".8"/>
+      <circle cx="28" cy="27" r="2" fill="#fff" opacity=".7"/>
+      <defs><linearGradient id="lg1" x1="0" y1="0" x2="40" y2="40">
+        <stop stop-color="#ffa62b"/><stop offset="1" stop-color="#ff6b5b"/>
+      </linearGradient></defs>
+    </svg>
+    <div class="brand">语感坐标<i>。</i><em>LINGUA ATLAS</em></div>
+    <div class="step" id="landStep">24 题 · 约 6 分钟</div>
+  </div>
+
+  <div class="hero">
+    <div class="badge">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 2l2.4 6.9H22l-5.8 4.2 2.2 6.9-6.4-4.6-6.4 4.6 2.2-6.9L2 8.9h7.6L12 2z" fill="currentColor"/></svg>
+      基于 16 种语言的真实类型学特征
+    </div>
+    <h1>你的思维认知<br>适合学<span class="hl">哪种小语种</span>？</h1>
+    <p class="lede">不是问你喜不喜欢，而是看你<b>怎么听、怎么想、怎么感受</b>。24 道情景题，匹配 16 种小语种的真实语言特征。</p>
+
+    <div class="facts">
+      <span class="fact"><svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h10" stroke="#ff6b5b" stroke-width="2.4" stroke-linecap="round"/></svg><b>24</b> 道情景题</span>
+      <span class="fact"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#4a9df0" stroke-width="2.2"/><path d="M12 7v5l3.5 2" stroke="#4a9df0" stroke-width="2.2" stroke-linecap="round"/></svg>约 <b>6</b> 分钟</span>
+      <span class="fact"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s8-5.5 8-11a8 8 0 10-16 0c0 5.5 8 11 8 11z" stroke="#2ec4a6" stroke-width="2.2"/><circle cx="12" cy="10" r="2.6" stroke="#2ec4a6" stroke-width="2.2"/></svg><b>16</b> 种语言</span>
+      <span class="fact"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18l5-5 3 3 8-8" stroke="#9b6dff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 8h5v5" stroke="#9b6dff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>4</b> 维画像</span>
+    </div>
+
+    <button class="btn primary" onclick="startTest()">开始测试 →</button>
+    <div id="resumeBox"></div>
+  </div>
+
+  <div class="axis-title">四 个 认 知 维 度</div>
+  <div class="axgrid">
+    <div class="axbox" style="--cf:#ff8a3d;--cbg:#fff0dd">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M4 14v-3a8 8 0 0116 0v3" stroke="#ff8a3d" stroke-width="2.2" stroke-linecap="round"/><rect x="2.5" y="13" width="4.5" height="7" rx="2.2" fill="#ff8a3d"/><rect x="17" y="13" width="4.5" height="7" rx="2.2" fill="#ff8a3d"/></svg></div>
+      <div class="code">PS</div>
+      <div class="nm">音系敏感度</div>
+      <div class="en">PHONOLOGICAL<br>SENSITIVITY</div>
+      <div class="ds">对音段、声调与节奏的分辨精度</div>
+      <div class="bar"></div>
+    </div>
+    <div class="axbox" style="--cf:#2ec4a6;--cbg:#ddf7f0">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7" rx="2" fill="#2ec4a6"/><rect x="14" y="3" width="7" height="7" rx="2" fill="#2ec4a6" opacity=".55"/><rect x="3" y="14" width="7" height="7" rx="2" fill="#2ec4a6" opacity=".55"/><rect x="14" y="14" width="7" height="7" rx="2" fill="#2ec4a6"/></svg></div>
+      <div class="code">SA</div>
+      <div class="nm">结构解析倾向</div>
+      <div class="en">STRUCTURAL<br>ANALYSIS</div>
+      <div class="ds">对规则、范式与体系的天生亲近度</div>
+      <div class="bar"></div>
+    </div>
+    <div class="axbox" style="--cf:#ffa62b;--cbg:#fff5dc">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.4-7-9.3A4.6 4.6 0 0112 8a4.6 4.6 0 017 2.7c0 4.9-7 9.3-7 9.3z" fill="#ffa62b"/></svg></div>
+      <div class="code">AP</div>
+      <div class="nm">情感语用粒度</div>
+      <div class="en">AFFECTIVE<br>PRAGMATICS</div>
+      <div class="ds">对情绪线索与语义细微差的分辨力</div>
+      <div class="bar"></div>
+    </div>
+    <div class="axbox" style="--cf:#9b6dff;--cbg:#f0e9ff">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none"><circle cx="8.5" cy="8" r="3.4" stroke="#9b6dff" stroke-width="2.2"/><circle cx="16.5" cy="10" r="2.6" stroke="#9b6dff" stroke-width="2.2" opacity=".6"/><path d="M2.5 19c0-3 2.7-5 6-5s6 2 6 5" stroke="#9b6dff" stroke-width="2.2" stroke-linecap="round"/><path d="M15 14.5c2.6 0 4.8 1.7 4.8 4.5" stroke="#9b6dff" stroke-width="2.2" stroke-linecap="round" opacity=".6"/></svg></div>
+      <div class="code">SC</div>
+      <div class="nm">社会语用校准</div>
+      <div class="en">SOCIO-<br>PRAGMATICS</div>
+      <div class="ds">对层级、距离与场合分寸的敏感度</div>
+      <div class="bar"></div>
+    </div>
+  </div>
+  <footer>语感坐标 · 原创自制 ｜ 语言特征参考 WALS 类型学数据库<br>结果仅供学习方向探索，不构成心理测评或能力评估</footer>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section id="quiz" class="page">
+  <div class="topbar">
+    <svg class="logo" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+      <circle cx="20" cy="20" r="18" fill="url(#lg2)"/>
+      <path d="M20 20L29 11M20 20L11 27M20 20L28 27" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".9"/>
+      <circle cx="20" cy="20" r="4.4" fill="#fff"/>
+      <defs><linearGradient id="lg2" x1="0" y1="0" x2="40" y2="40"><stop stop-color="#ffa62b"/><stop offset="1" stop-color="#ff6b5b"/></linearGradient></defs>
+    </svg>
+    <div class="brand">语感坐标<i>。</i><em>LINGUA ATLAS</em></div>
+    <div class="step" id="quizStep">答题中</div>
+  </div>
+
+  <div class="qhead"><span class="sec" id="sec"></span><span class="cnt"><b id="cur">1</b> / <span id="total">24</span></span></div>
+  <div class="pbar"><i id="pfill" style="width:0%"></i></div>
+
+  <div class="qcard" id="qcard">
+    <div class="qnum" id="qnum"></div>
+    <div class="qtext" id="qtext"></div>
+    <div class="qen" id="qen"></div>
+    <div class="opts" id="opts"></div>
+  </div>
+
+  <div class="qnav">
+    <button class="btn ghost mini" id="prev" onclick="goPrev()">← 上一题</button>
+    <span class="sp"></span>
+    <label style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mute);cursor:pointer;font-weight:700">
+      <input type="checkbox" id="autoNext" checked onchange="save()" style="accent-color:#ff6b5b;width:15px;height:15px"> 自动翻页
+    </label>
+  </div>
+  <div class="progress-dots" id="dots"></div>
+  <footer>语感坐标 · 原创自制 ｜ 键盘 1–5 选择 · ← → 翻题</footer>
+</section>
+
+<!-- ============ RESULT ============ -->
+<section id="result" class="page">
+  <div class="topbar">
+    <svg class="logo" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+      <circle cx="20" cy="20" r="18" fill="url(#lg3)"/>
+      <path d="M20 20L29 11M20 20L11 27M20 20L28 27" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".9"/>
+      <circle cx="20" cy="20" r="4.4" fill="#fff"/>
+      <defs><linearGradient id="lg3" x1="0" y1="0" x2="40" y2="40"><stop stop-color="#ffa62b"/><stop offset="1" stop-color="#ff6b5b"/></linearGradient></defs>
+    </svg>
+    <div class="brand">语感坐标<i>。</i><em>YOUR RESULT</em></div>
+    <div class="step">分析完成</div>
+  </div>
+
+  <div class="rhero">
+    <div class="flagwrap" id="rFlag">🌏</div>
+    <div class="rname" id="rName">—</div>
+    <div class="rnat" id="rNat">—</div>
+    <div class="rline" id="rLine">—</div>
+    <div class="fitrow">
+      <svg class="ring" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(45,36,32,.08)" stroke-width="9"/>
+        <circle id="rArc" cx="50" cy="50" r="42" fill="none" stroke="url(#ringGrad)" stroke-width="9" stroke-linecap="round" transform="rotate(-90 50 50)" stroke-dasharray="264" stroke-dashoffset="264" style="transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)"/>
+        <defs><linearGradient id="ringGrad" x1="0" y1="0" x2="100" y2="100"><stop stop-color="#ffa62b"/><stop offset="1" stop-color="#ff6b5b"/></linearGradient></defs>
+      </svg>
+      <div style="text-align:left">
+        <div class="fitnum"><span id="rPct">0</span><span style="font-size:17px;font-weight:800;color:var(--mute)">%</span></div>
+        <div class="fitlbl">契合指数 · FIT INDEX</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-title" style="--tb:#fff0dd"><span class="ic"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#ff8a3d" stroke-width="2.2"/><path d="M12 7v6l4 2" stroke="#ff8a3d" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="t">为什么是它</span><span class="e">Rationale</span></div>
+  <div class="card"><div id="rWhy"></div></div>
+
+  <div class="sec-title" style="--tb:#ddf7f0"><span class="ic"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="4" stroke="#2ec4a6" stroke-width="2.2"/><path d="M7.5 9h9M7.5 13h9M7.5 17h5" stroke="#2ec4a6" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="t">这门语言长什么样</span><span class="e">Typology</span></div>
+  <div class="card"><div class="grid2" id="rCard"></div></div>
+
+  <div class="sec-title" style="--tb:#f0e9ff"><span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l8 5v8l-8 5-8-5V8l8-5z" stroke="#9b6dff" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 12l8-4M12 12v9M12 12L4 8" stroke="#9b6dff" stroke-width="1.8"/></svg></span><span class="t">你的四维坐标</span><span class="e">Profile</span></div>
+  <div class="card">
+    <div class="radarwrap"><svg class="radar" id="rRadar" viewBox="0 0 240 240"></svg><div class="leg" id="rLegend"></div></div>
+  </div>
+
+  <div class="sec-title" style="--tb:#e6f0ff"><span class="ic"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="#4a9df0" stroke-width="2.2"/><path d="M4 20c0-3.6 3.6-6 8-6s8 2.4 8 6" stroke="#4a9df0" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="t">你的学习类型</span><span class="e">Learner Type</span></div>
+  <div class="card"><div id="rType"></div></div>
+
+  <div class="sec-title" style="--tb:#ffe9ee"><span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M4 10v4M8 7v10M12 5v14M16 8v8M20 10v4" stroke="#ff5a8a" stroke-width="2.4" stroke-linecap="round"/></svg></span><span class="t">今天就能说的三句</span><span class="e">Starter</span></div>
+  <div class="card"><div class="phr" id="rPhrase"></div></div>
+
+  <div class="sec-title" style="--tb:#fff5dc"><span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M5 4h9l5 5v11H5V4z" stroke="#ffa62b" stroke-width="2.2" stroke-linejoin="round"/><path d="M14 4v5h5" stroke="#ffa62b" stroke-width="2.2" stroke-linejoin="round"/></svg></span><span class="t">三个说不出来的词</span><span class="e">Untranslatable</span></div>
+  <div class="card"><div class="tri" id="rWords"></div></div>
+
+  <div class="sec-title" style="--tb:#ddf7f0"><span class="ic"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4.5" width="18" height="16" rx="3.5" stroke="#2ec4a6" stroke-width="2.2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4" stroke="#2ec4a6" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="t">七日上手路线</span><span class="e">7-Day Plan</span></div>
+  <div class="card"><ol class="plan" id="rPlan"></ol></div>
+
+  <div class="sec-title" style="--tb:#fff0dd"><span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l9 17H3L12 3z" stroke="#ff8a3d" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 10v4M12 17v.6" stroke="#ff8a3d" stroke-width="2.4" stroke-linecap="round"/></svg></span><span class="t">你可能会卡在哪</span><span class="e">Friction</span></div>
+  <div class="card"><div class="fric" id="rFric"></div></div>
+
+  <div class="sec-title" style="--tb:#f0e9ff"><span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19V9M9.5 19V5M15 19v-7M20.5 19v-4" stroke="#9b6dff" stroke-width="2.6" stroke-linecap="round"/></svg></span><span class="t">十六种语言的排名</span><span class="e">Ranking</span></div>
+  <div class="card"><div class="rank" id="rOther"></div><p class="rnote">契合指数由四维剖面的欧氏距离换算，仅用于横向比较。</p></div>
+
+  <div class="sec-title" style="--tb:#e6f0ff"><span class="ic"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#4a9df0" stroke-width="2.2"/><path d="M12 8v8M8 12h8" stroke="#4a9df0" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="t">离你很近的其他选择</span><span class="e">Alternates</span></div>
+  <div class="card"><div class="alt" id="rAlt"></div></div>
+
+  <div class="sec-title" style="--tb:#ffe9ee"><span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12v7h16v-7" stroke="#ff5a8a" stroke-width="2.2" stroke-linecap="round"/><path d="M12 15V4M8 8l4-4 4 4" stroke="#ff5a8a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t">把结果保存下来</span><span class="e">Save Card</span></div>
+  <div class="sharecard">
+    <canvas id="shareCanvas" width="750" height="1180"></canvas>
+    <div class="shareacts">
+      <button class="btn primary" onclick="saveCard()">保存图片</button>
+      <button class="btn ghost" onclick="copyResult()">复制文案</button>
+    </div>
+  </div>
+
+  <div class="acts">
+    <button class="btn ghost" onclick="show('landing');renderResume()">返回首页</button>
+    <button class="btn ghost" onclick="restart()">重新测一次</button>
+  </div>
+
+  <details style="margin-top:4px">
+    <summary><span class="arw">›</span>这个结果是怎么算出来的？</summary>
+    <div class="dc">
+      <p>24 道题每道有 5 个选项：4 个分别偏向某一认知维度，1 个是「都差不多」。你选中的选项会给对应维度加 1 分，最后把四维得分换算成占比（四者相加为 100%）。</p>
+      <p>16 种语言各自有一组「理想画像」——依据它们的真实语言特征设定（比如泰语有五声调，所以音系需求高；德语有四格和框形结构，所以结构需求高）。系统计算你的画像与每种语言的<b>距离</b>，最近的即为最匹配，距离换算成契合指数。</p>
+      <p>语言特征参考 WALS 类型学数据库的语序、格系统、声调、文字类型与敬语层级。四维名称是本工具自己的划分方式，<b>不对应任何脑科学或临床心理学概念</b>，也不预测你的学习上限。</p>
+      <p class="ref">数据来源：WALS Online（Dryer &amp; Haspelmath 主编，马克斯·普朗克研究所）；CEFR Companion Volume (2020)。</p>
+    </div>
+  </details>
+  <footer>语感坐标 · 原创自制 ｜ 结果仅供学习方向探索，不构成心理测评或能力评估</footer>
+</section>
+
+</div>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+/* ================= 认知维度 ================= */
+var AX=[
+  {k:'PS',n:'音系敏感度',en:'PHONOLOGICAL SENSITIVITY',c:'#ff8a3d'},
+  {k:'SA',n:'结构解析倾向',en:'STRUCTURAL ANALYSIS',c:'#2ec4a6'},
+  {k:'AP',n:'情感语用粒度',en:'AFFECTIVE PRAGMATICS',c:'#ffa62b'},
+  {k:'SC',n:'社会语用校准',en:'SOCIO-PRAGMATICS',c:'#9b6dff'}
+];
+var AXC={PS:'#ff8a3d',SA:'#2ec4a6',AP:'#ffa62b',SC:'#9b6dff'};
+var AXL={PS:'音系',SA:'结构',AP:'语用',SC:'社会'};
+
+/* ================= 题目：24 题，每题 5 选项（4 轴 + 中性） ================= */
+/* 每题 o 数组顺序固定：PS / SA / AP / SC / 中性 */
+var QS=[
+ {s:'CHAPTER 1 · 日常反应',q:'走进一个完全陌生的房间，你最先注意到什么？',
+  en:'Walking into a room you have never seen before — what do you notice first?',
+  o:['空调的低鸣、脚步的回声、窗外的车流','空间动线合不合逻辑、家具怎么摆','在场的人是放松还是紧绷、气氛什么样','谁在招呼客人、谁被冷落了','说不上来，就是整体印象']},
+ {s:'CHAPTER 1 · 日常反应',q:'看一部没有字幕的外语电影，你更容易抓住什么？',
+  en:'Watching a foreign film without subtitles — what grabs you first?',
+  o:['台词的语调起伏、重音落在哪个字','剧情的因果关系、故事怎么推进','角色没说出口的情绪、眼神里的东西','人物之间的称呼和说话的客气程度','看不懂也没关系，看画面就够了']},
+ {s:'CHAPTER 1 · 日常反应',q:'学一个新词，你最依赖哪种方式记住它？',
+  en:'How do you best remember a new word?',
+  o:['反复念出声，把它的声音刻进耳朵','拆开看词根词缀，弄清它是怎么构成的','联想一件自己的事，把情绪绑上去','想清楚这个词该在什么场合、对谁说','写几遍，靠手感记住']},
+ {s:'CHAPTER 1 · 日常反应',q:'一段音乐让你起鸡皮疙瘩，通常是因为什么？',
+  en:'What makes a piece of music give you goosebumps?',
+  o:['某个音色的质感特别锋利或特别温柔','编曲一层层堆叠，结构精巧','旋律勾起了某段具体的记忆','它像一群人共同的经历，有共鸣','节奏好听，舒服']},
+ {s:'CHAPTER 1 · 日常反应',q:'和刚认识的人聊天，你更容易注意到什么？',
+  en:'Chatting with someone new — what do you pick up on?',
+  o:['对方的口头禅、语速和声音习惯','对方说的内容有没有逻辑漏洞','对方没说出口但想表达的意思','对方的身份、年龄，该用什么分寸','聊得开心就好，不太留意这些']},
+ {s:'CHAPTER 1 · 日常反应',q:'整理笔记时，你自然会把信息排成什么样？',
+  en:'When you organize notes, what shape do they naturally take?',
+  o:['按声音、关键词、颜色做标记','树状图、表格、公式','场景和人物对话','按场合和关系分类','随便记，自己能看懂就行']},
+
+ {s:'CHAPTER 2 · 学习方式',q:'学语言时，哪种进步最让你有成就感？',
+  en:'Which kind of progress in language learning feels most rewarding?',
+  o:['第一次听懂快速语流里的连读和省音','第一次自己推导出一条语法规律','第一次用外语说出了真正想说的话','第一次用对敬语，对方眼神变了','能点单、能问路，够用就行']},
+ {s:'CHAPTER 2 · 学习方式',q:'面对一套规则复杂的体系，你通常怎么做？',
+  en:'Faced with a complicated rule system, what do you usually do?',
+  o:['先把声音、术语听熟，再慢慢理解','先读完全部规则，建立整体模型','先找几个例子，凭感觉摸规律','先看别人怎么用，观察不动声色的规矩','需要一个明确的步骤表，一步步来']},
+ {s:'CHAPTER 2 · 学习方式',q:'看到一段完全陌生的文字，你的第一反应是？',
+  en:'Seeing a script you have never encountered — your first reaction?',
+  o:['先猜它怎么读，把符号和声音对上','找反复出现的符号，猜构字规律','想它背后是怎样的生活和故事','猜这段话发生在什么关系里','觉得好看或者不好看，纯粹的视觉印象']},
+ {s:'CHAPTER 2 · 学习方式',q:'如果只能拥有一种能力，你选哪个？',
+  en:'If you could only have one ability, which would it be?',
+  o:['听一遍就能复刻任何声音','看一眼就理解任何系统的结构','听懂别人言语背后的情绪','瞬间读懂任何场合的人际规则','过目不忘，什么都记住']},
+ {s:'CHAPTER 2 · 学习方式',q:'你心目中「把这门语言学好了」是什么样？',
+  en:'What does "having learned this language well" look like to you?',
+  o:['听到口音就能判断地区，甚至情绪','能解释每个用法为什么这样成立','能用它写出打动人的句子','能在不同关系里切换得体的说法','能顺畅地过日子、办成事']},
+ {s:'CHAPTER 2 · 学习方式',q:'背单词时，你最容易卡在什么地方？',
+  en:'When memorizing vocabulary, where do you get stuck most?',
+  o:['发音记不准，读出来总差点意思','记不住词性和变化形式','词都认识，但不知道什么时候用','不知道对长辈说还是对朋友说','记了又忘，反反复复']},
+
+ {s:'CHAPTER 3 · 情绪与表达',q:'说错话之后，你最先浮现的念头是什么？',
+  en:'After saying the wrong thing, what comes to mind first?',
+  o:['那句话的语调听起来就不太对','错在哪里，下次怎么避免','我是不是伤到对方了','在场的人会怎么看我','算了，说都说了']},
+ {s:'CHAPTER 3 · 情绪与表达',q:'哪种表达最能打动你？',
+  en:'Which kind of expression moves you most?',
+  o:['一个词被念得格外轻，或者格外重','一句话结构精巧，逻辑层层递进','什么都没说，但把你的杯子续满了','当着所有人的面，认真地谢谢你','热热闹闹地说了一大堆']},
+ {s:'CHAPTER 3 · 情绪与表达',q:'你发现自己「开始用外语思考」，标志是什么？',
+  en:'How do you know you have started thinking in the language?',
+  o:['脑中先响起声音，再浮出意思','直接在脑内搭句子骨架','先有情绪，词随后才跟上','自动先想对谁说、该怎么说','做梦梦到过']},
+ {s:'CHAPTER 3 · 情绪与表达',q:'读到一句让你停下来的话，通常是因为？',
+  en:'A sentence stops you in your tracks — usually because…',
+  o:['它的音韵好听，念起来舒服','它的逻辑严密，无法反驳','它说出了你说不清的感受','它恰到好处地照顾了某个人的处境','它很短，但很有力']},
+ {s:'CHAPTER 3 · 情绪与表达',q:'一部剧里，你最容易被哪个瞬间击中？',
+  en:'Which moment in a show hits you hardest?',
+  o:['背景音乐突然停下的那一秒','伏笔全部收拢、真相揭晓','一个人强忍着不哭的表情','两个人客气地互相退让','大团圆的结局']},
+ {s:'CHAPTER 3 · 情绪与表达',q:'有人向你倾诉烦恼，你的第一反应是？',
+  en:'Someone vents to you — your first instinct?',
+  o:['先注意他说话的语气，是不是真的难过','帮他分析问题出在哪、怎么解决','先跟着他难过一会儿','想想怎么说不至于让他更难堪','默默听着，不太插话']},
+
+ {s:'CHAPTER 4 · 关系与场合',q:'你最珍视一段关系里的什么？',
+  en:'What do you value most in a close relationship?',
+  o:['记得对方说话的语调和小习惯','能一起把问题想明白','可以毫无保留地说出真实感受','彼此懂得分寸，不用解释','在一起轻松，不累']},
+ {s:'CHAPTER 4 · 关系与场合',q:'一桌人吃饭，座位怎么安排你会比较在意吗？',
+  en:'At a group dinner, do you care about how seats are arranged?',
+  o:['不太在意，坐哪儿都能聊','会想一下动线，谁夹菜方便','会留意谁和谁坐一起会不会尴尬','很在意，主位、辈分、左右都有讲究','完全没想过这件事']},
+ {s:'CHAPTER 4 · 关系与场合',q:'需要请人帮忙时，你会怎么开口？',
+  en:'When you need to ask for a favor, how do you approach it?',
+  o:['先寒暄几句，让声音听起来放松','把来龙去脉讲清楚，理由充分','先说自己很不好意思，怕麻烦对方','先掂量一下关系够不够，再用合适的称呼','直接说，熟人不用绕']},
+ {s:'CHAPTER 4 · 关系与场合',q:'参加一个完全不熟的聚会，你会？',
+  en:'At a party where you barely know anyone, you tend to…',
+  o:['先听，从声音里判断这群人的状态','先观察，摸清这里的相处方式','找一两个看起来也落单的人聊','跟着主人，让他带你认识人','找个角落待着，等别人来搭话']},
+ {s:'CHAPTER 4 · 关系与场合',q:'你希望别人怎么形容你的语言能力？',
+  en:'How would you like others to describe your language ability?',
+  o:['耳朵特别灵，一学就像','脑子清楚，规则一讲就懂','说话有温度，让人觉得被理解','跟谁都能聊得恰到好处','够用、不怯场就行']},
+ {s:'CHAPTER 4 · 关系与场合',q:'如果去一个语言完全不通的国家待一个月，你最担心什么？',
+  en:'A month in a country where you do not speak the language — your biggest worry?',
+  o:['听不懂别人在说什么，会慌','看不懂标识和文件，办事不方便','没法表达自己的感受，会闷','不知道该怎么称呼人，怕失礼','吃住行搞不定']}
+];
+
+/* ================= 学术锚点（用于结果页三段式解读） =================
+   全部为真实存在、可核查的研究或公认描述，不做脑区诊断式推论。        */
+var AXSTUDY={
+ PS:{cite:'Tallal & Gaab (2006), Nature Neuroscience; 音高/时长加工与语言学习',note:'听觉系统对音高与时长线索的分辨，是声调类语言的首要门槛。'},
+ SA:{cite:'Ullman (2001), Journal of Psycholinguistics; 陈述性/程序性记忆模型',note:'显性语法规则主要依赖陈述性记忆系统，可通过有意识的练习加速。'},
+ AP:{cite:'Barrett et al. (2007), Social Neuroscience; 情绪粒度（emotion granularity）',note:'情绪词汇越细，对近义词之间细微差别的分辨越准。'},
+ SC:{cite:'Brown & Levinson (1987), Politeness: face-threatening acts',note:'敬语体系是「面子威胁」的语言补偿机制，本质上是一套关系坐标。'}
+};
+
+/* ================= 16 种语言 ================= */
+var LANGS=[
+{n:'日语',en:'Japanese',nat:'日本語',flag:'🇯🇵',
+ a:{PS:15,SA:16,AP:26,SC:43},
+ line:'你擅长读懂没说出口的部分，而这正是日语的默认语法。',
+ card:[['语序','SOV（主宾谓）'],['文字','汉字 + 平假名 + 片假名'],['声调','音高重音'],['格标记','助词（が・を・に）'],['敬语','发达（尊敬・谦让・郑重）'],['使用人口','约 1.25 亿']],
+ why:{PS:'日语的音高重音、长音与促音构成最小对立，需要较细的听觉分辨。',SA:'日语规则多为软规则，例外密集，硬性范式思维反而不占优势。',AP:'大量情绪信息由句末语气和省略承载，你的语用粒度正好用得上。',SC:'敬语体系本质上是一套关系坐标，你对距离的敏感可以直接迁移。'},
+ words:[['お疲れさま','「辛苦了」——从职场延伸到朋友之间','它并不真的在问你累不累，而是一句承认对方付出的社交动作。中文的「辛苦了」更具体，日语这句几乎可以挂在每天的每个告别上。'],['いただきます','用餐前的那一句「我领受了」','感谢对象不止是做饭的人，还包括食材与劳作。它把「吃饭」从生理行为变成一次关系的确认。'],['ちょっと','轻轻一放的缓冲垫','意为「稍微」，真实功能常是拒绝、犹豫或软化语气。听懂它，比背一百条敬语更接近日语日常。']],
+ phr:[['ありがとう','a.ri.ga.to.o','谢谢'],['すみません','su.mi.ma.sen','不好意思／劳驾'],['おすすめは何ですか','o.su.su.me wa nan desu ka','有什么推荐的吗']],
+ plan:[['D1','只学平假名，用书写而不是抄写感受笔画节奏'],['D2','记五个带场景的固定说法，每个配一句自己的使用情境'],['D3','练「です／ます」体与普通体的切换，同一句话改两种说法'],['D4-5','用影子跟读法处理三分钟生活类短片，只模仿语调'],['D6-7','写一段五句的自我介绍，强制使用一次敬语与一次省略']],
+ fric:['三套文字系统并行，前期记忆负荷明显高于拉丁字母语言','敬语的得体判断依赖具体关系，书面规则覆盖不全'],
+ trans:'中文母语者的汉字储备对日语阅读是显著优势，但语序（SOV）与助词是主要干扰来源；日语汉字与简体字存在形义偏差，别「看着像就以为懂」。'},
+
+{n:'韩语',en:'Korean',nat:'한국어',flag:'🇰🇷',
+ a:{PS:22,SA:14,AP:9,SC:55},
+ line:'你对关系距离的判断力，几乎就是韩语敬语系统的操作手册。',
+ card:[['语序','SOV（主宾谓）'],['文字','谚文（表音，24 个字母）'],['声调','无（有长短音）'],['格标记','助词（이/가・을/를）'],['敬语','听者敬语 + 主体敬语'],['使用人口','约 8100 万']],
+ why:{PS:'紧音、送气音的三重对立需要稳定的音段分辨能力。',SA:'韩语构字规则整齐，愿意接受体系的人上手更快。',AP:'情绪多由语气和句尾传达，语用敏感是加分项。',SC:'听者敬语要求实时判断关系，这正是你的强项。'},
+ words:[['아쉽다','惋惜，但带着温柔的留白','比中文「遗憾」更日常：计划泡汤、好剧完结、没能见面都能用。它把失落说得很轻，却不假装没事。'],['괜찮다','还好／没关系／我可以','同一个词在不同语气里可以是安慰、拒绝或逞强。它像一块可塑性极强的布，全靠关系语境染色。'],['수고했어요','对别人付出的看见','字面是「辛苦了」，但对象是同事、朋友、家人时分量各不相同。它把「我看见你的努力」变成一句随时能说的话。']],
+ phr:[['감사합니다','gam.sa.ham.ni.da','谢谢'],['잠시만요','jam.si.man.yo','稍等一下'],['이거 얼마예요','i.geo eol.ma.ye.yo','这个多少钱']],
+ plan:[['D1-2','掌握谚文的构字逻辑：辅音形态本身提示发音部位'],['D3','只练三组关系表达：对长辈／同龄／亲密朋友'],['D4-5','做听者敬语的判断练习，看片段猜人物关系'],['D6','用「-요」体写十句日常，逐句检查得体性'],['D7','跟读一段综艺对话，专攻语尾升降']],
+ fric:['敬语与半语的切换需要按关系实时决定，背规则不足以解决','口语缩略与连音密集，教科书发音和真实听力落差明显'],
+ trans:'韩语汉字词占比高，中文母语者在书面词汇上有隐性优势；但谚文是表音文字，不能靠汉字猜读，需要重建拼读习惯。'},
+
+{n:'法语',en:'French',nat:'Français',flag:'🇫🇷',
+ a:{PS:13,SA:22,AP:39,SC:26},
+ line:'你习惯把话说得既有分寸又留余地，这是法语的默认修辞姿态。',
+ card:[['语序','SVO（主谓宾）'],['文字','拉丁字母 + 变音符号'],['声调','无（有联诵与节奏群）'],['格标记','无（靠介词与语序）'],['敬语','vous / tu 二分'],['使用人口','约 3 亿']],
+ why:{PS:'鼻化元音与联诵构成大量最小对立，语音门槛真实存在。',SA:'动词变位与性数配合是显性范式，体系耐受度直接决定进度。',AP:'法语擅长把态度藏在时态与副词里，你能读出层次。',SC:'vous/tu 的选择是持续的关系判断，需要的是稳定而非敏感。'},
+ words:[['retrouvailles','久别重逢的那个时刻','不是简单的「再见」，而是把分离的时间一起算进去的相遇。中文要靠一整句话才能交代这层意思。'],['dépaysement','身处异地时那种轻微失重感','不是旅游也不是思乡，是熟悉的自我被暂时解绑的状态。它描述感觉，不描述地点。'],['à propos','顺便说起，但常常正是重点','字面是「关于」，口语里常用来引出真正想说的话。法语擅长把重点放在轻描淡写的位置。']],
+ phr:[['Bonjour','bɔ̃.ʒuʁ','你好'],['Merci beaucoup','mɛʁ.si bo.ku','非常感谢'],['L’addition, s’il vous plaît','la.di.sjɔ̃ sil vu plɛ','请结账']],
+ plan:[['D1-2','攻克拼读规则：目标是看到陌生词能大致念出'],['D3','练三个万能句式：je pense que / il me semble que / du coup'],['D4-5','做性数配合的专项练习，每次只改一个变量'],['D6','听慢速新闻，只抓论点和结论，不停在生词上'],['D7','写八句观点句，刻意使用一次虚拟式']],
+ fric:['拼写和读音的距离比想象中大，初期听写挫败感强','动词变位体系庞大，不规则动词需要单独记忆'],
+ trans:'英语基础对法语词汇是明显优势（约三成词汇同源），但也会带来发音和语序的英语化干扰，尤其在重音位置上。'},
+
+{n:'德语',en:'German',nat:'Deutsch',flag:'🇩🇪',
+ a:{PS:2,SA:56,AP:11,SC:31},
+ line:'你不是在背单词，你在搭一套可以运行的系统——德语正好给你图纸。',
+ card:[['语序','V2 主句 / 从句动词末位'],['文字','拉丁字母 + ä ö ü ß'],['声调','无'],['格标记','四格（主・属・与・宾）'],['敬语','Sie / du'],['使用人口','约 1.3 亿']],
+ why:{PS:'德语拼读规则性强，听觉记忆不是必需项，对你不构成短板。',SA:'格系统与框形结构是高度显性的规则网络，你的结构偏好在此获得最大回报。',AP:'德语倾向把评价放在准确陈述之后，和你的表达节奏一致。',SC:'清晰的正式／非正式二分，降低了关系判断的模糊度。'},
+ words:[['Fernweh','对远方的乡愁','不是想去旅行，而是对一个从未去过的地方产生了归属式的想念。它把「远方」变成情感对象。'],['Sehnsucht','一种有方向的渴望','比「想念」更深，比「欲望」更安静。它指向一个说不清但确实存在的目标。'],['Gemütlichkeit','让人松弛下来的妥帖氛围','不只是舒服，而是灯光、气味、座位和人一起构成的那种「刚刚好」。中文的「温馨」少了一点空间感。']],
+ phr:[['Guten Tag','guː.tən taːk','您好'],['Vielen Dank','fiː.lən daŋk','多谢'],['Die Rechnung, bitte','diː ʁɛç.nʊŋ bɪ.tə','请结账']],
+ plan:[['D1-2','做一张 3×4 的表格整理冠词与四格，先看体系再看例子'],['D3','拆解十个复合词，建立词根直觉'],['D4-5','读十段短文，只标动词位置，感受框形结构'],['D6','练可分前缀动词，同一动词造五个句子'],['D7','写一段六句的说明文，刻意使用从句与动词末位']],
+ fric:['名词性与格需要和词一起记，入门期是硬成本','长句成分可以远距离嵌套，阅读需要额外耐力'],
+ trans:'英语基础在词汇上帮助很大（同源词多），但也容易把英语的语序直觉直接套用，导致动词位置错误——这是中文母语者学德语最常见的干扰。'},
+
+{n:'西班牙语',en:'Spanish',nat:'Español',flag:'🇪🇸',
+ a:{PS:23,SA:4,AP:46,SC:27},
+ line:'你愿意让情绪先抵达对话，而西语给情绪留了正式的语法位置。',
+ card:[['语序','SVO（主语常省略）'],['文字','拉丁字母 + ñ'],['声调','无'],['格标记','无（有宾格人称标记 a）'],['敬语','tú / usted'],['使用人口','约 5.5 亿']],
+ why:{PS:'五元音系统对中文母语者友好，听觉负担较小。',SA:'西语允许先开口再修正，对体系耐受度的要求不高。',AP:'情绪词与语气资源丰富，你的语用粒度能快速变现。',SC:'寒暄密度高但层级压力低，适合靠近式的社交习惯。'},
+ words:[['querencia','对某处产生的归属感','不是「喜欢」，而是像回到某个地方才终于能呼吸的那种依附。它把人和土地的关系命名成情感。'],['desvelo','因牵挂而睡不着的那部分夜','既是失眠，也是惦记。中文要把两层意思分开说，西语把它压进一个词。'],['sobremesa','饭后还坐在桌边的那段时间','真正的社交常发生在吃完之后。西语为这段「没有目的的时间」留了正式位置。']],
+ phr:[['Hola, ¿qué tal?','o.la ke tal','你好，怎么样'],['Muchas gracias','mu.tʃas gra.sjas','非常感谢'],['La cuenta, por favor','la kwen.ta poɾ fa.βoɾ','请结账']],
+ plan:[['D1-2','掌握五个元音与重音规则，先把开口门槛降下来'],['D3','记十个情绪词，每个配一句真实经历'],['D4-5','练 ser / estar 的分工，用同一形容词造六句'],['D6','跟读三分钟语音材料，重点模仿语调而不是纠每个音'],['D7','录一段 60 秒自我介绍，回听并只改语调']],
+ fric:['动词变位数量多，过去时两种体（简单过去／未完成）区分困难','语速快、连读多，听力进度常落后于阅读'],
+ trans:'英语基础对西语词汇帮助显著，但英语的「it」思维会让你漏掉主语的性别信息；中文母语者则常在 ser/estar 上长期混淆。'},
+
+{n:'意大利语',en:'Italian',nat:'Italiano',flag:'🇮🇹',
+ a:{PS:56,SA:14,AP:22,SC:8},
+ line:'你用声音和感官记住世界，意大利语本身就是一件乐器。',
+ card:[['语序','SVO（相对自由）'],['文字','拉丁字母'],['声调','无（辅音长短辨义）'],['格标记','无'],['敬语','tu / Lei'],['使用人口','约 6500 万']],
+ why:{PS:'七个元音与辅音长短构成清晰的听觉结构，对你是正向刺激。',SA:'语法显性度中等，不必先建立完整模型就能开口。',AP:'情绪表达直接而丰富，和你的语用倾向高度匹配。',SC:'礼节存在但压力不大，不会消耗你的社交预算。'},
+ words:[['sprezzatura','看似不费力却有分寸的优雅','不是随性，而是把精心安排藏起来的能力。它描述一种被训练出来的自然感。'],['far niente','什么也不做，并且为此心安','不是偷懒，而是一种被承认的生活艺术。意大利语给「无所事事」留了正面位置。'],['magari','要是能那样就好了','一半是希望，一半是清醒。它比中文的「但愿」多了一点自知的温柔。']],
+ phr:[['Buongiorno','bwon.dʒor.no','早上好'],['Grazie mille','grat.tsje mil.le','万分感谢'],['Il conto, per favore','il kon.to per fa.vo.re','请结账']],
+ plan:[['D1-2','用歌曲建立语感，先跟唱，不急着查词'],['D3','学五个手势与配套表达，让身体参与记忆'],['D4-5','用食物与日常场景词造句，把感官经验写成句子'],['D6','练辅音长短的最小对立，如 nonno / nono'],['D7','用近过去时讲昨天做的一件事，五句话']],
+ fric:['辅音长短在中文里没有对应，容易被忽略却影响词义','书面语和口语差距较大，文学文本门槛偏高'],
+ trans:'意大利语拼读高度规则，对中文母语者几乎没有拼写障碍；主要风险是低估辅音长短与双辅音的辨义作用。'},
+
+{n:'葡萄牙语',en:'Portuguese',nat:'Português',flag:'🇵🇹',
+ a:{PS:19,SA:12,AP:54,SC:15},
+ line:'你对情绪混合物的分辨力，会在葡语的缩小词与语气里找到出口。',
+ card:[['语序','SVO（主谓宾）'],['文字','拉丁字母 + ç ã õ'],['声调','无（鼻化元音显著）'],['格标记','无'],['敬语','você / o senhor'],['使用人口','约 2.6 亿']],
+ why:{PS:'鼻化元音是中文母语者的难点，但也正是辨识度最高的特征。',SA:'动词体系复杂但规则稳定，体系耐受度够用。',AP:'缩小词（-inho）承载极细的情绪色彩，语义辨析力在此得分。',SC:'巴西与欧洲葡语的礼貌体系不同，需要一次路线选择。'},
+ words:[['carinho','带着温柔的在意','比「喜欢」轻，比「关心」暖。它既可以指向人，也可以指向一只猫、一件旧物。'],['jeito','把事情办成的那个办法','常出现在 dar um jeito 里：不一定完美，但总能想出路来。它带着一种不慌张的生活智慧。'],['saudade','在场与缺席之间那种绵长的思念','常被称作「不可译」，但更准确的说法是：它同时包含失去、珍惜与期待，中文需三个词才勉强拼齐。']],
+ phr:[['Bom dia','bõ dʒi.a','早上好'],['Muito obrigado','mũj.tu o.bɾi.ga.du','非常感谢'],['A conta, por favor','a kõ.ta puɾ fa.voɾ','请结账']],
+ plan:[['D1-2','专攻鼻化元音和 r 的两种读法，这是听感门槛所在'],['D3','建立「感受词本」，专门收集关系和情绪表达'],['D4-5','对比巴西与欧洲葡语同一句话的差异，选定路线'],['D6','练虚拟式现在时，用「espero que」造五句'],['D7','从一首歌里抄一段，改写成自己的版本']],
+ fric:['巴西和欧洲葡语在发音、代词位置上差异明显，需尽早定向','动词变位与虚拟式使用频率高，规则量大'],
+ trans:'西语基础对葡语是强助力（书面互通度可达六成以上），但也正因如此容易出现「用西语读葡语」的假熟练。'},
+
+{n:'俄语',en:'Russian',nat:'Русский',flag:'🇷🇺',
+ a:{PS:21,SA:55,AP:20,SC:4},
+ line:'你愿意为一个准确的表述多走几步，而俄语的格系统正是这条路的收费站。',
+ card:[['语序','SVO（语序高度自由）'],['文字','西里尔字母'],['声调','无（有重音移位）'],['格标记','六格'],['敬语','ты / вы'],['使用人口','约 2.5 亿']],
+ why:{PS:'重音移位会改变元音的实际读音，需要细致的听觉跟踪。',SA:'六格与体范畴是强范式，你的结构偏好在此被充分调用。',AP:'情绪常通过词序和语调传递，不依赖大量情绪词汇。',SC:'正式和非正式二分明确，关系判断成本较低。'},
+ words:[['простор','辽阔到让人心里一空的空间感','不只是「宽敞」，而是一种几乎带有情绪的空间经验。常用于描述俄罗斯的自然。'],['задушевность','把心放进谈话里的那种亲近','比「真诚」更日常，比「热情」更安静。它描述的是一种愿意说真话的氛围。'],['авось','赌一把命运的那种「也许吧」','带着一点无奈和一点勇敢。中文的「说不定」太轻，它更像一种面对不确定性的姿态。']],
+ phr:[['Здравствуйте','zdra.stvuj.te','您好'],['Спасибо большое','spa.si.ba bal.ʃo.je','非常感谢'],['Счёт, пожалуйста','ʃːot pa.ʒa.lus.ta','请结账']],
+ plan:[['D1-2','攻克西里尔字母，尽快获得拼读能力'],['D3','只学六格的「用途」，先知道每格解决什么问题'],['D4-5','练体的对立（完成体／未完成体），同一动作两种视角'],['D6','读一篇带译文的短故事，标出所有空间关系词'],['D7','写六句描述自己的一天，强制使用两个格']],
+ fric:['字母、发音、拼写三件事需要同时上手，前期进度慢','格的用法受动词支配，需要大量例句才能形成直觉'],
+ trans:'俄语与中文没有同源词，词汇全部从零开始；西里尔字母对中文母语者是完全新增的符号系统，但与拉丁字母有部分形近，需警惕误读。'},
+
+{n:'阿拉伯语',en:'Arabic',nat:'العربية',flag:'🇸🇦',
+ a:{PS:27,SA:58,AP:6,SC:9},
+ line:'你在少数元素之间看见血缘关系，三辅音词根几乎是为这种思维设计的。',
+ card:[['语序','VSO（书面）/ SVO（口语）'],['文字','阿拉伯字母（从右往左）'],['声调','无（有咽化辅音对立）'],['格标记','三格（古典阿拉伯语）'],['敬语','分层称呼与祝祷语'],['使用人口','约 3.1 亿']],
+ why:{PS:'咽化辅音与长短元音对立是真实难点，需要较高的音段精度。',SA:'三辅音词根生成整个词族，是高度可推演的系统，正合你的偏好。',AP:'情绪多由固定祝祷与惯用语承载，个体表达空间相对小。',SC:'称呼与礼节层次细密，需要稳定的场合判断。'},
+ words:[['حنين','对故土或旧时光的柔和思念','比「乡愁」更轻，也更私人。它不一定指向具体地点，有时指向一段回不去的日子。'],['راحة','从身体到心里都放下来的安宁','不是「休息」这个动作，而是休息之后那种被安放的状态。'],['طرب','音乐把人带到近乎出神的情感共鸣','不只是「好听」，而是身体和情绪一起被声音带走。中文常需一整段话才能描述。']],
+ phr:[['مرحبا','mar.ha.ban','你好'],['شكرا جزيلا','ʃuk.ran dʒa.zi.lan','非常感谢'],['الحساب من فضلك','al.hi.sab min fad.lik','请结账']],
+ plan:[['D1-2','学三个词根，观察同一辅音框架如何生成一串相关词'],['D3','练会整套问候与回应，把礼貌表达当作第一批词汇'],['D4-5','攻克四个咽化辅音，用最小对立做听辨'],['D6','练字母连写，建立书写肌肉记忆'],['D7','听一段慢速诵读，只跟读节奏，不逐词翻译']],
+ fric:['书写方向与连写规则需要完全重建书写习惯','现代标准语和各地方言差距大，学习路线需一开始就定向'],
+ trans:'阿拉伯语对中文母语者几乎没有可迁移的词汇资源；书写从右向左且字母随位置变形，是认知负荷的主要来源。'},
+
+{n:'泰语',en:'Thai',nat:'ภาษาไทย',flag:'🇹🇭',
+ a:{PS:62,SA:6,AP:12,SC:20},
+ line:'你听得见旋律里的意思，也读得懂空气里的分寸。',
+ card:[['语序','SVO（主谓宾）'],['文字','泰文（元音附标文字）'],['声调','五声调'],['格标记','无（靠语序与助词）'],['敬语','句末语气词分级'],['使用人口','约 7000 万']],
+ why:{PS:'五声调系统对音高分辨的要求最高，是你的核心优势区。',SA:'泰语几乎没有屈折变化，规则负担轻，适合不依赖体系的人。',AP:'情绪大量由句末语气词承载，需要精细的语用分辨。',SC:'敬语通过语气词与称呼实现，「不打扰」是核心分寸。'},
+ words:[['เกรงใจ','因不想麻烦对方而先退一步','接近「不好意思」，但更强调预先照顾对方感受，有时会压住自己的真实需求。'],['สบาย','舒服、安心，也可以是一句问候','它既是状态也是祝福。中文里没有一个词能同时覆盖「你好吗」和「我很放松」。'],['ไม่เป็นไร','没关系，但带着一点放下执念的意味','常用作回应，却不只是道歉用语。它更像一种把事情轻轻放下的态度。']],
+ phr:[['สวัสดี','sa.wat.diː','你好'],['ขอบคุณมาก','kʰɔːp.kʰun maːk','非常感谢'],['คิดเงินด้วย','kʰit.ŋɤn duːaj','请结账']],
+ plan:[['D1-2','给五个声调各配一个手势，用手势带动音高'],['D3','学十个高频问候与回应词，建立最小可开口语料'],['D4-5','做声调最小对立听辨，如 ใหม่ / ไม่ / ไม้'],['D6','看一段对话，只听说话人对不同对象的语气差别'],['D7','认读十个高频辅音，先不追求写']],
+ fric:['五声调需在初期集中训练，听辨和发声都要投入时间','文字系统独立于拉丁字母，拼读规则需单独学习'],
+ trans:'中文母语者已有声调经验，这是泰语最大的优势来源；但泰语的调值和普通话不对应（中平、低平、降、高、升），需要重新建立音高映射。'},
+
+{n:'越南语',en:'Vietnamese',nat:'Tiếng Việt',flag:'🇻🇳',
+ a:{PS:47,SA:12,AP:17,SC:24},
+ line:'你听得见旋律里的区别，也看得见称呼里排好的位置。',
+ card:[['语序','SVO（主谓宾）'],['文字','拉丁字母 + 声调符号'],['声调','六声调'],['格标记','无（有量词系统）'],['敬语','亲属称谓决定人称'],['使用人口','约 8500 万']],
+ why:{PS:'六声调加辅音韵尾，对音高和音段的同时精度要求最高。',SA:'几乎无屈折变化，规则负担轻。',AP:'语气词与声调共同承载情绪，细粒度是必要条件。',SC:'人称系统按年龄与亲属关系排布，需要持续的关系计算。'},
+ words:[['nhớ','想念，但轻得多','既可以是对人的思念，也可以是想起了某件小事。语气轻，却持续。'],['vui vẻ','高高兴兴，也常被用来劝人放宽心','不只是形容词，更是一种被期待的生活态度：把气氛先照顾好。'],['bâng khuâng','心绪飘着，落不到具体的地方','不悲伤也不焦虑，是一种没有名字的浮动感。越南语诗里很常见。']],
+ phr:[['Xin chào','sin caw','你好'],['Cảm ơn nhiều','kam ɤn ɲiɜw','非常感谢'],['Tính tiền giúp','tɨɲ tiɜn zup','请结账']],
+ plan:[['D1-2','用「声调＋手势」练六个调，先听后说'],['D3','把亲属称谓做成关系图，理解称呼如何定义距离'],['D4-5','练韵尾（-ng/-nh/-t/-c）与声调的组合'],['D6','跟一段慢速对话做影子跟读，只模仿节奏'],['D7','用国语字写六句日常，标出每个声调符号']],
+ fric:['六声调对听觉辨识要求高，南北口音差异明显','大量同音词依赖语境区分，阅读需要额外耐心'],
+ trans:'越南语国语字使用拉丁字母，看起来亲切，但声调符号承载辨义信息，忽略符号会导致完全误读——这是中文母语者最常见的错误。'},
+
+{n:'芬兰语',en:'Finnish',nat:'Suomi',flag:'🇫🇮',
+ a:{PS:8,SA:19,AP:12,SC:61},
+ line:'你不需要填满沉默，你能在里面待得住——芬兰语对此有专门的词。',
+ card:[['语序','SVO（语序灵活）'],['文字','拉丁字母'],['声调','无（长短音对立）'],['格标记','十五格'],['敬语','无语法敬语，靠称呼'],['使用人口','约 500 万']],
+ why:{PS:'长短音与长短辅音构成最小对立，需要稳定的时长分辨。',SA:'十五格是显性度极高的系统，可以被你结构化处理。',AP:'情绪表达含蓄，不依赖高频情绪词。',SC:'社会距离的默认值较大，与你对边界的重视一致。'},
+ words:[['rauha','安静，但不是空无','一种可以被感到的平静，像雪落在很远处。它既是自然状态，也是人际距离。'],['kohtalo','命运，被平静接受的那一种','比中文「命运」少一些戏剧性，多一些点头的意味。'],['talkoot','邻里自发聚起来把一件事做完','不是被组织的志愿活动，而是一种不必多说的默契。它把「帮忙」变成社区习惯。']],
+ phr:[['Hei','hei','你好'],['Kiitos paljon','kiː.tos pal.jon','非常感谢'],['Saisinko laskun','sai.sin.ko las.kun','请给我账单']],
+ plan:[['D1-2','利用「所见即所读」的拼读规则，一次过掉发音关'],['D3','只挑三个最常用的格，理解它们解决什么问题'],['D4-5','练长短音对立，如 tuli / tuuli / tulli'],['D6','读一段简单新闻，划出所有格后缀'],['D7','用部分格写五句「一些……」的句子']],
+ fric:['格数量多、词尾变化复杂，短期难以全覆盖','与印欧语系距离远，可迁移词汇几乎为零'],
+ trans:'芬兰语与中文在类型上差异极大（黏着、无语法性、格系统繁复），中文母语者几乎没有可迁移的词汇，但也没有来自英语的干扰惯性，属于「干净起步」。'},
+
+{n:'荷兰语',en:'Dutch',nat:'Nederlands',flag:'🇳🇱',
+ a:{PS:14,SA:47,AP:3,SC:36},
+ line:'你喜欢先看清结构再动手，荷兰语的语序规则会给你明确的路线图。',
+ card:[['语序','V2 主句 / 从句动词末位'],['文字','拉丁字母'],['声调','无'],['格标记','残留（代词与固定搭配）'],['敬语','u / jij'],['使用人口','约 2400 万']],
+ why:{PS:'拼读规律，语音门槛在日耳曼语中相对温和。',SA:'V2 语序与从句动词末位是清晰可建模的规则。',AP:'表达直接，情绪不外显，和你的节奏相符。',SC:'社会层级压力小，正式与非正式界限宽松。'},
+ words:[['gezellig','既热闹又温馨的那种氛围','不是「舒服」，也不是「热闹」，而是人和空间一起构成的、让人不想离开的状态。'],['uitwaaien','到风里走一走，把脑袋吹空','中文要一整句话。它把「散步」的功能说得很具体：为了清空。'],['voorpret','事情发生之前就开始的期待','比「期待」更早，也更享受。它承认 anticipation 本身就是一种快乐。']],
+ phr:[['Goedendag','ɣu.dən.dɑx','您好'],['Hartelijk dank','ɦɑr.tə.lək dɑŋk','衷心感谢'],['De rekening, alstublieft','də re.kə.nɪŋ ɑlst.y.bliːft','请结账']],
+ plan:[['D1-2','先利用与英语的同源词建立词汇量'],['D3','练 V2 语序：主句与从句的动词位置对照'],['D4-5','攻发音难点：ui / eu / ij 三个复合元音'],['D6','听一段新闻，只抓主干信息'],['D7','写八句日常，检查动词位置']],
+ fric:['发音中的复合元音对中文母语者较难','性（通性／中性）需要和名词一起记'],
+ trans:'荷兰语与英语同属日耳曼语族，英语基础好的人上手很快；但正因如此，容易长期停留在「能读不能听」的状态。'},
+
+{n:'土耳其语',en:'Turkish',nat:'Türkçe',flag:'🇹🇷',
+ a:{PS:13,SA:48,AP:23,SC:16},
+ line:'你享受从少数规则推出大片结构，土耳其语的黏着法几乎是数学式的。',
+ card:[['语序','SOV（主宾谓）'],['文字','拉丁字母'],['声调','无（有元音和谐）'],['格标记','六格（后缀）'],['敬语','有敬称与谦称'],['使用人口','约 9000 万']],
+ why:{PS:'元音和谐要求对元音特征持续跟踪，是听觉与规则的耦合。',SA:'后缀链高度规则、几乎无例外，是最适合结构型思维的语言之一。',AP:'情绪表达直接，不依赖大量语用暗示。',SC:'敬语存在但层级清晰，判断成本低。'},
+ words:[['hüzün','带尊严感的忧郁','不是普通的难过，而是一种被承认、甚至被珍视的忧伤。它常和城市记忆连在一起。'],['gönül','心的深处，也指愿意','比「心」更私人，常出现在「从心底」这类表达里，指向情感而非器官。'],['yakınmak','带着委屈的抱怨','不是投诉，而是希望被听见的那种诉说。中文的「抱怨」少了这层期待。']],
+ phr:[['Merhaba','mer.ha.ba','你好'],['Çok teşekkürler','tʃok te.ʃek.ky.leɾ','非常感谢'],['Hesap, lütfen','he.sap lyt.fen','请结账']],
+ plan:[['D1-2','掌握元音和谐的两套规则，先看规律再看词'],['D3','练后缀链：一个词根接三个后缀，看意义如何叠加'],['D4-5','攻 ı / i / u / ü 四个后高元音的听辨'],['D6','读短新闻，标出每个后缀的功能'],['D7','写六句，刻意使用一次过去时与一次进行时']],
+ fric:['后缀链长，初学时拆词速度慢','语序为 SOV，和中文的 SVO 直觉相反'],
+ trans:'土耳其语与中文语序（SOV 对 SVO）相反，是主要的干扰来源；但没有语法性、没有冠词，反而比德语、法语少一层记忆负担。'},
+
+{n:'印尼语',en:'Indonesian',nat:'Bahasa Indonesia',flag:'🇮🇩',
+ a:{PS:36,SA:3,AP:45,SC:16},
+ line:'你不喜欢被规则绑住，印尼语几乎是「没有变位」的语言。',
+ card:[['语序','SVO（主谓宾）'],['文字','拉丁字母'],['声调','无'],['格标记','无（靠语序与介词）'],['敬语','kamu / Anda / Bapak-Ibu'],['使用人口','约 2 亿']],
+ why:{PS:'五元音、无辅音丛，语音门槛在亚洲语言中最低。',SA:'几乎无屈折变化，规则负担极轻。',AP:'情绪靠语气与重复表达，语用粒度有帮助但非必需。',SC:'称呼分层清晰，关系判断成本低。'},
+ words:[['jayus','冷到让人忍不住笑的烂笑话','不是「幽默」，而是承认这个笑话很烂、但你还是笑了。它把「失败得好笑」单独命名。'],['malu','羞怯，也包含怕给别人添麻烦','比「害羞」社会性更强。它不只描述情绪，也描述一种对他人的顾虑。'],['gurih','油脂带来的那种鲜香口感','中文里没有单词对应，只能描述成「油香」。它属于味觉词汇中极细的一格。']],
+ phr:[['Selamat pagi','sə.la.mat pa.gi','早上好'],['Terima kasih banyak','tə.ri.ma ka.sih ba.ɲak','非常感谢'],['Minta bonnya','min.ta bon.ɲa','请给我账单']],
+ plan:[['D1-2','掌握拼读，印尼语读音几乎完全规则'],['D3','学 50 个高频词，立刻组句'],['D4-5','练 meN- 前缀的音变，这是唯一需要记的规则'],['D6','读一篇短文，只需理解大意'],['D7','用 tidak / bukan 造十句否定句，区分用法']],
+ fric:['入门极快但进阶慢，书面语和口语差距大','重复词（reduplication）表复数或强调，中文母语者易忽略'],
+ trans:'印尼语对中文母语者是最快见效的语言之一：无变位、无语法性、无格、拉丁字母。风险在于「学得快也停得快」，需要主动设置进阶目标。'},
+
+{n:'波斯语',en:'Persian',nat:'فارسی',flag:'🇮🇷',
+ a:{PS:29,SA:20,AP:44,SC:7},
+ line:'你在规则与感受之间保持平衡，波斯语的诗歌传统正好需要这种平衡。',
+ card:[['语序','SOV（主宾谓）'],['文字','波斯-阿拉伯字母'],['声调','无（有重音）'],['格标记','无（靠介词 -rā）'],['敬语','šomā / to'],['使用人口','约 1.1 亿']],
+ why:{PS:'元音系统简单，听觉负担低，但重音位置需要注意。',SA:'无格、无性，语法显性度中等，适合平衡型。',AP:'文学传统深厚，情绪与意象词汇极其丰富。',SC:'敬语二分清晰，关系压力较小。'},
+ words:[['دل','心，但更接近「内里的所在」','既指情感也指勇气与直觉，常出现在「我的心这样说」这类表达里。'],['غم','忧愁，带着一种被珍视的质地','在波斯诗歌里不是要被消除的东西，而是值得被歌唱的经验。'],['تعارف','客套，但是有规则的社会仪式','不是虚伪，而是一套关于谦让与尊重的固定脚本，不懂规则会真的尴尬。']],
+ phr:[['سلام','sa.lɒːm','你好'],['خیلی ممنون','xej.li mam.nun','非常感谢'],['صورت حساب لطفا','su.rat-e he.sɒb lot.fan','请结账']],
+ plan:[['D1-2','先学字母表，注意波斯语字母和阿拉伯语的部分差异'],['D3','学无格、无性的基本句，快速建立可用句'],['D4-5','练 -rā 的宾格标记与语序'],['D6','读一首短诗，只抓意象不逐词翻译'],['D7','用「می-」前缀练现在时，造八句']],
+ fric:['字母表与连写规则需要重建书写习惯','口语与书面语差距大，文学语言门槛更高'],
+ trans:'波斯语使用阿拉伯字母但属印欧语系，和阿拉伯语只是「共用文字」——中文母语者常误以为两者接近，实际上语法结构完全不同。'}
+];
+
+/* ================= 引擎 ================= */
+var $=function(id){return document.getElementById(id);};
+var N=QS.length, ans=Array(N).fill(null), cur=0, lastR=null;
+var SKEY='lingua-atlas-v4';
+
+/* ============ 选项 → 认知轴 的映射层 ============
+   原设计把 A/B/C/D 固定绑定到 PS/SA/AP/SC，
+   导致「倾向选同一个位置的答案」会直接压成单轴 100%。
+   这里为每题指定一个轴排列（4 种轮换，均衡使用），
+   并在渲染时按该排列写出选项文字，保证语义与轴始终对应。      */
+var AXORDER=['PS','SA','AP','SC'];
+var ROT=[['PS','SA','AP','SC'],['SA','AP','SC','PS'],['AP','SC','PS','SA'],['SC','PS','SA','AP']];
+// 每题用的轴顺序：四题一轮，避免固定模式，同时保证四轴曝光均衡
+var QAX=QS.map(function(_,i){return ROT[i%4];});
+
+/* 四维基线平滑：把 [0,100] 的极端剖面拉离边界，便于雷达图观察；
+   锚点使用同一函数，保证匹配计算与显示在同一尺度上。 */
+var SMOOTH_BASE=4;
+function smooth4(o){
+  var w={
+    PS:(o.PS||0)+SMOOTH_BASE,
+    SA:(o.SA||0)+SMOOTH_BASE,
+    AP:(o.AP||0)+SMOOTH_BASE,
+    SC:(o.SC||0)+SMOOTH_BASE
+  };
+  var s=w.PS+w.SA+w.AP+w.SC;
+  return {PS:w.PS/s*100,SA:w.SA/s*100,AP:w.AP/s*100,SC:w.SC/s*100};
+}
+function smoothA(a){return smooth4(a);}
+
+/* 取第 i 题第 v 个选项对应的轴；v===4 或超界返回 null（中性） */
+function axisOfOption(i,v){
+  if(v===null||v===undefined||v>=4)return null;
+  var order=QAX[i]||AXORDER;
+  return order[v]||null;
+}
+/* 取第 i 题第 v 个选项的展示文字：原始选项按轴语义编写，
+   这里按该题的轴顺序重排，使「选项文字」与「它所加载的轴」一致 */
+function optionText(i,v){
+  var q=QS[i];
+  var order=QAX[i]||AXORDER;
+  var raw=q.o;
+  // raw 的顺序天然对应 AXORDER（PS,SA,AP,SC,中性）
+  if(!q.__shuffled){
+    var out=[];
+    for(var j=0;j<4;j++){
+      out.push(raw[AXORDER.indexOf(order[j])]);
+    }
+    out.push(raw[4]);
+    q.__shuffled=out;
+    q.__axmap=order.slice();
+  }
+  return q.__shuffled[v];
+}
+
+function show(id){var ps=document.querySelectorAll('.page');for(var i=0;i<ps.length;i++)ps[i].classList.remove('on');$(id).classList.add('on');window.scrollTo(0,0);}
+function save(){try{localStorage.setItem(SKEY,JSON.stringify({a:ans,q:cur,auto:$('autoNext').checked}));}catch(e){}}
+function renderResume(){
+  var d=null;try{d=JSON.parse(localStorage.getItem(SKEY)||'null');}catch(e){}
+  var has=d&&d.a&&d.a.some(function(x){return x!==null});
+  $('resumeBox').innerHTML=has?'<div class="resume"><span>上次测到第 <b>'+(Math.min(d.q||0,N-1)+1)+'</b> 题</span><button class="btn ghost mini" onclick="resume()">继续</button></div>':'';
+}
+function resume(){
+  var d=null;try{d=JSON.parse(localStorage.getItem(SKEY)||'null');}catch(e){} if(!d)return;
+  ans=Array(N).fill(null);(d.a||[]).forEach(function(v,i){if(i<N&&v!==null&&v!==undefined)ans[i]=v;});
+  cur=Math.min(d.q||0,N-1);$('autoNext').checked=d.auto!==false;startQ();
+}
+function startTest(){cur=0;ans=Array(N).fill(null);startQ();}
+function startQ(){
+  $('total').textContent=N;
+  var d='';for(var i=0;i<N;i++)d+='<i></i>';
+  $('dots').innerHTML=d;
+  show('quiz');loadQ(0);
+}
+function loadQ(n){
+  cur=n;var q=QS[n];
+  var axk=['PS','SA','AP','SC'];
+  var c1=AXC[axk[n%4]],c2=AXC[axk[(n+1)%4]];
+  $('qcard').style.setProperty('--qc',c1);
+  $('qcard').style.setProperty('--qc2',c2);
+  $('sec').textContent=q.s;
+  $('qnum').textContent='Q'+String(n+1).padStart(2,'0')+' / '+N;
+  $('qtext').textContent=q.q;
+  $('qen').textContent=q.en;
+  $('cur').textContent=n+1;
+  $('pfill').style.width=Math.round(n/N*100)+'%';
+  var h='';
+  for(var j=0;j<q.o.length;j++){
+    var t=optionText(n,j);
+    var sel=ans[n]===j;
+    h+='<button class="opt'+(sel?' sel':'')+'" onclick="pick('+j+')" aria-pressed="'+sel+'"><span class="kd">'+String.fromCharCode(65+j)+'</span><span>'+t+'</span></button>';
+  }
+  $('opts').innerHTML=h;
+  var ds=$('dots').children;
+  for(var i=0;i<ds.length;i++){ds[i].className=ans[i]!==null?'d':(i===n?'n':'');}
+  $('prev').disabled=n===0;
+  $('prev').style.opacity=n===0?'.4':'1';
+  save();
+}
+function pick(j){
+  ans[cur]=j;
+  var bs=$('opts').children;
+  for(var i=0;i<bs.length;i++){bs[i].classList.toggle('sel',i===j);bs[i].setAttribute('aria-pressed',i===j);}
+  if($('dots').children[cur])$('dots').children[cur].className='d';
+  save();
+  if($('autoNext').checked){var n=cur;setTimeout(function(){if(ans[n]===j)goNext();},280);}
+}
+function goNext(){
+  if(cur<N-1){loadQ(cur+1);return;}
+  // 最后一题：直接出结果
+  finish();
+}
+function goPrev(){if(cur>0)loadQ(cur-1);}
+
+/* ---------- 计分 ---------- */
+function calc(){
+  var cnt={PS:0,SA:0,AP:0,SC:0},neutral=0,miss=0;
+  for(var i=0;i<N;i++){
+    var v=ans[i];
+    if(v===null||v===undefined){miss++;continue;}
+    /* 用该题自己的选项-轴映射，而不是选项序号 */
+    var ax=axisOfOption(i,v);
+    if(!ax){neutral++;continue;}
+    cnt[ax]++;
+  }
+  var total=cnt.PS+cnt.SA+cnt.AP+cnt.SC;
+  var pct={PS:25,SA:25,AP:25,SC:25};
+  if(total>0){
+    var raw={};
+    ['PS','SA','AP','SC'].forEach(function(k){raw[k]=cnt[k]/total*100;});
+    /* 加基线再归一：避免 100/0/0/0 这种极端剖面在雷达图上塌成一条线。
+       锚点也走同一个函数（见下方 smoothA），保证双方落在同一尺度。 */
+    pct=smooth4(raw);
+    /* 统一在此取整，保证结果页、雷达图、分享卡读到的是同一个整数 */
+    ['PS','SA','AP','SC'].forEach(function(k){pct[k]=Math.round(pct[k]);});
+    var s2=pct.PS+pct.SA+pct.AP+pct.SC;
+    if(s2!==100){
+      /* 把取整误差补给最大的那一项，避免出现 101 或 99 */
+      var bigK=['PS','SA','AP','SC'].sort(function(x,y){return pct[y]-pct[x];})[0];
+      pct[bigK]+=100-s2;
+    }
+  }
+  var u=[pct.PS,pct.SA,pct.AP,pct.SC];
+
+  var DMAX=Math.sqrt(2*100*100);
+  var ranked=LANGS.map(function(L){
+    var a=smoothA(L.a);
+    var d=Math.sqrt(
+      Math.pow(u[0]-a.PS,2)+Math.pow(u[1]-a.SA,2)+
+      Math.pow(u[2]-a.AP,2)+Math.pow(u[3]-a.SC,2)
+    );
+    var sim=1-Math.min(1,d/DMAX);
+    return {L:L,d:d,sim:sim,a:a};
+  }).sort(function(x,y){return x.d-y.d;});
+
+  // 主导维度
+  var dom=['PS','SA','AP','SC'].sort(function(x,y){return pct[y]-pct[x];})[0];
+  return {pct:pct,cnt:cnt,neutral:neutral,miss:miss,ranked:ranked,dom:dom,total:total};
+}
+// 距离 → 契合指数（映射到 52–96，既有区分度又不让人挫败）
+function fitPct(d){
+  var DMAX=Math.sqrt(2*100*100);
+  var sim=1-Math.min(1,d/DMAX);        // 0~1
+  return Math.max(52,Math.min(96,Math.round(52+sim*44)));
+}
+
+function finish(){lastR=calc();render(lastR);show('result');}
+function restart(){ans=Array(N).fill(null);cur=0;try{localStorage.removeItem(SKEY);}catch(e){}show('landing');renderResume();}
+
+/* ---------- 渲染结果 ---------- */
+function render(R){
+  var L=R.ranked[0].L,d0=R.ranked[0].d,pct=fitPct(d0);
+  $('rFlag').textContent=L.flag;
+  $('rName').textContent=L.n;
+  $('rNat').textContent=L.en+' · '+L.nat;
+  $('rLine').textContent=L.line;
+  $('rPct').textContent=pct;
+  setTimeout(function(){$('rArc').style.strokeDashoffset=String(Math.round(264*(1-pct/100)));},150);
+
+  /* ---------- 为什么是它：三段式深度解读 ---------- */
+  var axOf={PS:0,SA:1,AP:2,SC:3};
+  /* 百分比统一取整，避免 89.65517241379311% 这种读数 */
+  var P={};
+  ['PS','SA','AP','SC'].forEach(function(k){P[k]=Math.round(R.pct[k]);});
+  var LA={};
+  ['PS','SA','AP','SC'].forEach(function(k){LA[k]=Math.round(L.a[k]);});
+
+  /* 选解读轴：
+     ① 你的主导轴（它决定了你是什么类型）
+     ② 这门语言最倚重、且你也有一定基础的轴
+     ③ 这门语言最倚重、但你偏弱的轴（诚实提示，最有信息量）
+     不再机械地取「你排序前二」，避免出现 3% 的轴被拿来当亮点。 */
+  var mineSorted=['PS','SA','AP','SC'].sort(function(x,y){return P[y]-P[x];});
+  var anchorSorted=['PS','SA','AP','SC'].sort(function(x,y){return LA[y]-LA[x];});
+  var axes=[R.dom];
+  // ② 语言权重最高、且不在已选中的轴
+  anchorSorted.forEach(function(k){if(axes.length<2&&axes.indexOf(k)<0)axes.push(k);});
+  // ③ 语言权重最高、但你最弱的轴（若与②不同）
+  var weakOne=mineSorted[mineSorted.length-1];
+  if(axes.indexOf(weakOne)<0&&anchorSorted[0]!==weakOne)axes.push(weakOne);
+
+  // 你的四维画像一句话概括
+  var top2=['PS','SA','AP','SC'].sort(function(x,y){return R.pct[y]-R.pct[x];}).slice(0,2);
+  var low1=['PS','SA','AP','SC'].sort(function(x,y){return R.pct[x]-R.pct[y];})[0];
+
+  var wh='';
+  // ① 画像综述
+  var desc='你最突出的是<b>'+AX[axOf[top2[0]]].n+'</b>（'+P[top2[0]]+'%）。';
+  if(top2[1]!==low1){
+    desc+='其次是<b>'+AX[axOf[top2[1]]].n+'</b>（'+P[top2[1]]+'%），相对最弱的是<b>'+AX[axOf[low1]].n+'</b>（'+P[low1]+'%）。';
+  }else if(P[top2[1]]>0){
+    desc+='其余三轴都比较接近，最低的<b>'+AX[axOf[low1]].n+'</b>也有 '+P[low1]+'%。';
+  }else{
+    desc+='其余三轴几乎没有被选中，属于非常集中的偏好。';
+  }
+  desc+='把这组比例放到 16 种语言的理想画像里比较，<b>'+L.n+'</b>离你最近。';
+  wh+='<div class="why-top"><div class="why-top-t">你的认知画像</div><div class="why-top-d">'+desc+'</div></div>';
+
+  // ② 三条深度解读
+  axes.forEach(function(k,idx){
+    var mine=P[k],need=LA[k];
+    var gap=Math.abs(mine-need);
+    /* 标记与进度条都基于「差值的绝对值」，不再出现
+       「差值 32 / 进度 20% / 却写你偏强」这种自相矛盾的组合 */
+    var mark,gcolor;
+    if(gap<=12){mark='高度吻合';gcolor='#2ec4a6';}
+    else if(gap<=25){mark='基本吻合';gcolor='#4a9df0';}
+    else if(mine<need){mark='你偏弱 '+gap;gcolor='#ffa62b';}
+    else{mark='你偏强 '+gap;gcolor='#ff6b5b';}
+    /* 进度条显示「你的得分」相对「该语言要求」的比例，满格 = 达标或超出 */
+    var bar = need>0 ? Math.min(100,Math.round(mine/need*100)) : 100;
+    var axObj=AX[axOf[k]];
+    var st=AXSTUDY[k];
+    wh+='<div class="why-card">'
+      + '<div class="why-card-h"><span class="why-tag" style="background:'+axObj.c+'15;color:'+axObj.c+'">'+k+'</span>'
+      + '<span class="why-name">'+axObj.n+'</span>'
+      + '<span class="why-fit" style="color:'+gcolor+'">'+mark+'</span></div>'
+      + '<div class="why-meter"><i style="width:'+bar+'%;background:'+gcolor+'"></i></div>'
+      + '<div class="why-mine">你 <b>'+mine+'%</b> · 这门语言需要 <b>'+need+'%</b> · 达标度 <b style="color:'+gcolor+'">'+bar+'%</b></div>'
+      + '<div class="why-body">'+L.why[k]+'</div>'
+      + '<div class="why-cite"><b>'+st.cite+'</b><br>'+st.note+'</div>'
+      + '</div>';
+  });
+
+  // ③ 反向提示：最不匹配的一轴，保持诚实
+  var worst=anchorSorted[0];
+  if(worst){
+    var wgap=Math.abs(P[worst]-LA[worst]);
+    if(P[worst]<LA[worst]){
+      wh+='<div class="why-warn"><span class="ww-ic">!</span><span><b>这门语言最吃的一轴，恰好是你最弱的一轴</b>：它对<b>'+AX[axOf[worst]].n+'</b>的要求是 '+LA[worst]+'%，你是 '+P[worst]+'%（差 '+wgap+'）。这不会阻止你学成，但前期要在这块额外补练习。</span></div>';
+    }else{
+      wh+='<div class="why-warn"><span class="ww-ic">!</span><span><b>你在这门语言最看重的一轴上明显偏强</b>：它对<b>'+AX[axOf[worst]].n+'</b>的要求是 '+LA[worst]+'%，你有 '+P[worst]+'%。这是你的优势，但也要注意别只靠这一轴，其他维度同样会影响进度。</span></div>';
+    }
+  }
+  $('rWhy').innerHTML=wh;
+
+  $('rCard').innerHTML=L.card.map(function(c){return '<div class="cell"><span class="k">'+c[0]+'</span><span class="v">'+c[1]+'</span></div>';}).join('');
+
+  drawRadar(R.pct);
+  $('rLegend').innerHTML=AX.map(function(a){
+    return '<div class="lg"><span class="dot" style="background:'+a.c+'"></span><span class="nm">'+a.n+'</span><span class="vl" style="color:'+a.c+'">'+R.pct[a.k]+'%</span><div class="lgbar"><i data-w="'+R.pct[a.k]+'" style="background:'+a.c+'"></i></div></div>';
+  }).join('');
+  setTimeout(function(){var es=document.querySelectorAll('.lgbar i');for(var i=0;i<es.length;i++)es[i].style.width=es[i].getAttribute('data-w')+'%';},200);
+
+  // 学习类型
+  var TY={
+    PS:{ic:'🎧',n:'声音先行者',en:'EAR-FIRST LEARNER',d:'你通过声音的质地进入一门语言：音色、长短、清浊、送气。文字和规则是后来的事。',rx:['先做最小对立听辨，再学拼写','用影子跟读建立口腔肌肉记忆','别一开始就背词表——你需要先让声音存在']},
+    SA:{ic:'🧩',n:'结构搭建者',en:'SYSTEM BUILDER',d:'你喜欢先看清骨架再动手。变位表、格系统、语序规则对你不是负担，是乐趣。',rx:['先建表格再填例句','每学一条规则，立刻造五个反例检验','用检索练习替代重复阅读']},
+    AP:{ic:'💗',n:'感受捕捉者',en:'FEELING CATCHER',d:'你把词和感受绑在一起记：一个词之所以记得住，是因为它对应过一次真实的情绪。',rx:['每个新词配一句自己的真实经历','优先学情绪与评价类词汇','用日记而不是词表巩固']},
+    SC:{ic:'🌊',n:'分寸感知者',en:'NUANCE READER',d:'你天然在计算「我和对方是什么关系」。敬语和称呼对你是线索，不是负担。',rx:['按关系分类记表达，而不是按主题','同一句话练三种得体度','看剧时专门记录称呼切换的瞬间']}
+  };
+  var ty=TY[R.dom]||TY.AP;
+  $('rType').innerHTML='<div class="typebox"><div class="typeico">'+ty.ic+'</div><div><div class="typenm">'+ty.n+'</div><div class="typeen">'+ty.en+'</div><div class="typede">'+ty.d+'</div></div></div><div class="rxlist">'+ty.rx.map(function(x){return '<div><span class="ck">✓</span><span>'+x+'</span></div>';}).join('')+'</div>';
+
+  // 三句话（带播放）
+  $('rPhrase').innerHTML=L.phr.map(function(p,i){
+    return '<div class="p"><button class="spk" onclick="speak(this,'+i+')" aria-label="播放发音"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button><div class="tx"><div class="w">'+p[0]+'</div><div class="ipa">'+p[1]+'</div><div class="cn">'+p[2]+'</div></div></div>';
+  }).join('');
+
+  $('rWords').innerHTML=L.words.map(function(w){return '<div class="word"><div class="wt">'+w[0]+'</div><div class="wm">'+w[1]+'</div><div class="wy">'+w[2]+'</div></div>';}).join('');
+  $('rPlan').innerHTML=L.plan.map(function(p){return '<li><span class="d">'+p[0]+'</span><span>'+p[1]+'</span></li>';}).join('');
+  $('rFric').innerHTML=L.fric.map(function(x){return '<div class="f"><span class="b"></span><span>'+x+'</span></div>';}).join('')+'<div class="transfer"><b>中文母语者注意</b>'+L.trans+'</div>';
+
+  // 全排名
+  var pal=['#ff6b5b','#ffa62b','#2ec4a6','#4a9df0','#9b6dff','#ff7aa2','#ff8a3d','#3ecf8e'];
+  $('rOther').innerHTML=R.ranked.map(function(x,i){
+    var p=fitPct(x.d),me=i===0;
+    return '<div class="rk'+(me?' me':'')+'"><span class="i">'+String(i+1).padStart(2,'0')+'</span><span class="n"><span>'+x.L.flag+'</span>'+x.L.n+'</span><span class="b"><i data-p="'+p+'" style="background:'+(me?'linear-gradient(90deg,#ffa62b,#ff6b5b)':pal[i%8])+'"></i></span><span class="p">'+p+'</span></div>';
+  }).join('');
+  setTimeout(function(){var es=document.querySelectorAll('.rk .b i');for(var i=0;i<es.length;i++)es[i].style.width=es[i].getAttribute('data-p')+'%';},200);
+
+  // 次优
+  $('rAlt').innerHTML=R.ranked.slice(1,4).map(function(x){
+    var dd=[];
+    if(x.L.card[0][1]!==L.card[0][1])dd.push('语序 '+x.L.card[0][1]);
+    if(x.L.card[2][1]!==L.card[2][1])dd.push('声调 '+x.L.card[2][1]);
+    return '<div class="altcard"><span class="fl">'+x.L.flag+'</span><div style="flex:1;min-width:0"><div class="nn">'+x.L.n+'</div><div class="dd">'+x.L.line+(dd.length?'<br>差异：'+dd.join('；'):'')+'</div></div><span class="sc">'+fitPct(x.d)+'</span></div>';
+  }).join('');
+
+  // 生成分享卡片
+  setTimeout(function(){drawCard(L,R,pct);},80);
+}
+
+function drawRadar(pct){
+  var cx=120,cy=120,Rr=82;
+  var pts=[[0,-1],[1,0],[0,1],[-1,0]];
+  var s='';
+  [0.25,0.5,0.75,1].forEach(function(t){
+    s+='<polygon points="'+pts.map(function(p){return (cx+p[0]*Rr*t)+','+(cy+p[1]*Rr*t);}).join(' ')+'" fill="none" stroke="rgba(45,36,32,.08)" stroke-width="1"/>';
+  });
+  pts.forEach(function(p){s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+p[0]*Rr)+'" y2="'+(cy+p[1]*Rr)+'" stroke="rgba(45,36,32,.07)"/>';});
+  var keys=['PS','SA','AP','SC'];
+  var dp=keys.map(function(k,i){var t=pct[k]/100;return (cx+pts[i][0]*Rr*t)+','+(cy+pts[i][1]*Rr*t);}).join(' ');
+  s+='<polygon points="'+dp+'" fill="url(#radarFill)" stroke="#ff6b5b" stroke-width="2" stroke-linejoin="round"/>';
+  s+='<defs><radialGradient id="radarFill"><stop stop-color="#ff6b5b" stop-opacity=".35"/><stop offset="1" stop-color="#ffa62b" stop-opacity=".12"/></radialGradient></defs>';
+  keys.forEach(function(k,i){
+    var t=pct[k]/100,x=cx+pts[i][0]*Rr*t,y=cy+pts[i][1]*Rr*t;
+    s+='<circle cx="'+x+'" cy="'+y+'" r="4" fill="'+AXC[k]+'" stroke="#fff" stroke-width="2"/>';
+  });
+  var lb=[['音系',120,28],['结构',216,124],['语用',120,220],['社会',24,124]];
+  lb.forEach(function(l){s+='<text x="'+l[1]+'" y="'+l[2]+'" text-anchor="middle" font-size="10.5" fill="#a2958c" font-weight="700" font-family="sans-serif">'+l[0]+'</text>';});
+  $('rRadar').innerHTML=s;
+}
+
+/* ---------- 语音播放（浏览器 SpeechSynthesis） ---------- */
+var LANGVOICE={'日语':'ja-JP','韩语':'ko-KR','法语':'fr-FR','德语':'de-DE','西班牙语':'es-ES','意大利语':'it-IT','葡萄牙语':'pt-PT','俄语':'ru-RU','阿拉伯语':'ar-SA','泰语':'th-TH','越南语':'vi-VN','芬兰语':'fi-FI','荷兰语':'nl-NL','土耳其语':'tr-TR','印尼语':'id-ID','波斯语':'fa-IR'};
+var curBtn=null;
+function speak(btn,i){
+  if(!('speechSynthesis' in window)){toast('当前浏览器不支持语音播放');return;}
+  window.speechSynthesis.cancel();
+  if(curBtn){curBtn.classList.remove('playing');}
+  var L=lastR.ranked[0].L;
+  var text=L.phr[i][0];
+  var u=new SpeechSynthesisUtterance(text);
+  u.lang=LANGVOICE[L.n]||'en-US';
+  u.rate=0.82;u.pitch=1;
+  var vs=window.speechSynthesis.getVoices();
+  var match=vs.filter(function(v){return v.lang&&v.lang.toLowerCase().indexOf(u.lang.split('-')[0])===0;})[0];
+  if(match)u.voice=match;
+  btn.classList.add('playing');curBtn=btn;
+  u.onend=function(){btn.classList.remove('playing');if(curBtn===btn)curBtn=null;};
+  u.onerror=function(){btn.classList.remove('playing');toast('这门语言的语音包可能未安装');};
+  window.speechSynthesis.speak(u);
+}
+
+/* ---------- 分享卡片（Canvas） ---------- */
+function roundRect(c, x, y, w, h, r){
+  c.beginPath();
+  c.moveTo(x+r, y);
+  c.lineTo(x+w-r, y); c.quadraticCurveTo(x+w, y, x+w, y+r);
+  c.lineTo(x+w, y+h-r); c.quadraticCurveTo(x+w, y+h, x+w-r, y+h);
+  c.lineTo(x+r, y+h); c.quadraticCurveTo(x, y+h, x, y+h-r);
+  c.lineTo(x, y+r); c.quadraticCurveTo(x, y, x+r, y);
+  c.closePath();
+}
+function drawCard(L,R,pct){
+  var cv=$('shareCanvas');if(!cv)return;
+  var x=cv.getContext('2d');
+  var W=750, PAD=56, CARD_X=40, CARD_W=W-80;
+  var IN_L=CARD_X+44, IN_R=W-CARD_X-44, IN_W=IN_R-IN_L;
+  var cx=W/2;
+  var Y=[];                     // 记录每个板块的起始 y，便于最后填充分隔
+  var y=0;
+
+  // 先量算总高：分段累加
+  // 布局常量
+  var HEAD=214;                 // 品牌 + 国徽 + 语言名
+  var LINE_H=31;
+
+  function measureLine(text,font,maxW){
+    x.font=font;
+    var l='',n=1;
+    for(var i=0;i<text.length;i++){
+      var t=l+text[i];
+      if(x.measureText(t).width>maxW&&l){n++;l=text[i];}else l=t;
+    }
+    return n;
+  }
+
+  // 预估各段高度
+  x.font='800 21px "PingFang SC",sans-serif';
+  var lineRows=measureLine('「'+L.line+'」','800 21px "PingFang SC",sans-serif',IN_W-40);
+
+  var w1=L.words[0], w2=L.words[1];
+  x.font='700 15px "PingFang SC",sans-serif';
+  var wordRows=measureLine(w1[2],'700 15px "PingFang SC",sans-serif',IN_W/2-26)
+             + measureLine(w2[2],'700 15px "PingFang SC",sans-serif',IN_W/2-26);
+
+  var H_EST = 40 + HEAD + 26 + (lineRows*LINE_H+56)
+            + 30 + 110          // 三句实用语
+            + 30 + 168          // 契合指数圆环块
+            + 30 + 210          // 四轴
+            + 30 + 132          // 学习类型
+            + 30 + 190          // 不可直译词（双列）
+            + 30 + 118          // 次优
+            + 30 + 126          // 七日
+            + 96;               // 页脚
+  var H = Math.max(1240, H_EST);
+
+  // 重设画布尺寸（关键：先设高度再绘制）
+  cv.width=W; cv.height=H;
+  x=cv.getContext('2d');
+
+  /* ---------- 背景 ---------- */
+  var g=x.createLinearGradient(0,0,W,H);
+  g.addColorStop(0,'#fff7ec');g.addColorStop(.42,'#ffeef1');g.addColorStop(.75,'#eef5ff');g.addColorStop(1,'#f2fbf6');
+  x.fillStyle=g;x.fillRect(0,0,W,H);
+
+  // 柔和光斑（只放在卡片外侧留白，避免压住文字）
+  var blobs=[[-40,120,120,'rgba(255,208,138,.75)'],[W+30,560,140,'rgba(255,196,214,.7)'],
+             [-30,H*0.62,120,'rgba(189,236,207,.6)'],[W+20,H-160,130,'rgba(196,214,255,.6)']];
+  blobs.forEach(function(b){x.fillStyle=b[3];x.beginPath();x.arc(b[0],b[1],b[2],0,7);x.fill();});
+  // 细点纹理
+  x.fillStyle='rgba(45,36,32,.05)';
+  for(var gy=20;gy<H;gy+=46)for(var gx=20;gx<W;gx+=46){x.beginPath();x.arc(gx,gy,.9,0,7);x.fill();}
+
+  /* ---------- 主卡 ---------- */
+  x.fillStyle='rgba(255,255,255,.95)';
+  roundRect(x,CARD_X,32,CARD_W,H-64,34);x.fill();
+  x.strokeStyle='rgba(255,255,255,.9)';x.lineWidth=2;
+  roundRect(x,CARD_X,32,CARD_W,H-64,34);x.stroke();
+
+  y=32+38;
+
+  /* ---------- 顶部品牌 ---------- */
+  x.fillStyle='rgba(255,247,236,.9)';
+  roundRect(x,cx-140,y-24,280,34,17);x.fill();
+  x.textAlign='center';
+  x.fillStyle='#b3a49a';x.font='700 15px "PingFang SC",sans-serif';
+  x.fillText('语 感 坐 标  ·  LINGUA ATLAS',cx,y);
+  y+=6;
+  x.strokeStyle='rgba(45,36,32,.09)';x.lineWidth=1;
+  x.beginPath();x.moveTo(cx-110,y);x.lineTo(cx+110,y);x.stroke();
+
+  /* ---------- 语言主视觉 ---------- */
+  y+=54;
+  // 国徽圆形底盘
+  var fg=x.createRadialGradient(cx,0,10,cx,y-26,62);
+  fg.addColorStop(0,'rgba(255,236,214,1)');fg.addColorStop(1,'rgba(255,214,232,.55)');
+  x.fillStyle=fg;x.beginPath();x.arc(cx,y-26,50,0,7);x.fill();
+  x.font='54px sans-serif';x.textBaseline='middle';
+  x.fillText(L.flag,cx,y-24);
+  x.textBaseline='alphabetic';
+
+  y+=42;
+  x.fillStyle='#2d2420';x.font='900 48px "PingFang SC",sans-serif';
+  x.fillText(L.n,cx,y);
+  y+=24;
+  x.fillStyle='#a2958c';x.font='600 15px "PingFang SC",sans-serif';
+  x.fillText(L.en+' · '+L.nat,cx,y);
+
+  /* ---------- 一句话 ---------- */
+  y+=26;
+  x.strokeStyle='rgba(45,36,32,.07)';x.beginPath();x.moveTo(IN_L,y);x.lineTo(IN_R,y);x.stroke();
+  y+=30;
+  // 引号装饰
+  x.textAlign='left';
+  x.fillStyle='rgba(255,107,91,.16)';x.font='700 54px Georgia,serif';
+  x.fillText('“',IN_L-6,y+6);
+  x.textAlign='center';
+  x.fillStyle='#3a2f28';x.font='800 21px "PingFang SC",sans-serif';
+  wrapC(x,L.line,cx,y,IN_W-40,LINE_H);
+  y+=lineRows*LINE_H+6;
+  x.textAlign='left';
+  x.fillStyle='rgba(255,107,91,.16)';x.font='700 54px Georgia,serif';
+  x.fillText('”',IN_R-34,y-lineRows*LINE_H+4);
+
+  /* ---------- 三句实用语（横向） ---------- */
+  y+=18;
+  x.textAlign='left';
+  x.fillStyle='#2d2420';x.font='900 15px "PingFang SC",sans-serif';
+  x.fillText('先学这三句',IN_L,y);
+  x.fillStyle='#b3a49a';x.font='700 10px "PingFang SC",sans-serif';
+  x.textAlign='right';x.fillText('STARTER PHRASES',IN_R,y);x.textAlign='left';
+  y+=12;
+  var ph3=L.phr.slice(0,3);
+  ph3.forEach(function(ph,i){
+    var py=y+i*27;
+    x.fillStyle='rgba(45,36,32,.03)';
+    roundRect(x,IN_L,py,IN_W,26,8);x.fill();
+    x.fillStyle='#ff8a3d';x.font='900 10px "PingFang SC",sans-serif';
+    x.fillText(String(i+1),IN_L+11,py+17);
+    x.fillStyle='#3a2f28';x.font='700 12.5px "PingFang SC",sans-serif';
+    x.fillText(ph[0],IN_L+26,py+17);
+    x.fillStyle='#a2958c';x.font='600 10.5px "PingFang SC",sans-serif';
+    x.fillText(ph[2],IN_L+215,py+17);
+  });
+  y+=3*27+10;
+
+  /* ---------- 契合指数：胶囊 + 分段弧 ---------- */
+  y+=26;
+  var pillW=IN_W, pillH=112, pillX=IN_L, pillY=y;
+  var pg=x.createLinearGradient(pillX,pillY,pillX+pillW,pillY+pillH);
+  pg.addColorStop(0,'#fff3e2');pg.addColorStop(.6,'#ffe9ee');pg.addColorStop(1,'#eef4ff');
+  // 先铺底色，再叠渐变，避免个别环境渐变失效时露出深色
+  x.fillStyle='#fff6ea';
+  roundRect(x,pillX,pillY,pillW,pillH,26);x.fill();
+  x.fillStyle=pg;
+  roundRect(x,pillX,pillY,pillW,pillH,26);x.fill();
+  x.strokeStyle='rgba(255,166,43,.25)';x.lineWidth=1.5;
+  roundRect(x,pillX,pillY,pillW,pillH,26);x.stroke();
+
+  // 左侧弧形进度
+  var arcCx=pillX+80, arcCy=pillY+pillH/2, arcR=40;
+  x.lineWidth=11;x.lineCap='round';
+  x.strokeStyle='rgba(45,36,32,.08)';
+  x.beginPath();x.arc(arcCx,arcCy,arcR,-Math.PI/2,Math.PI*1.5);x.stroke();
+  var ag=x.createLinearGradient(arcCx-arcR,arcCy-arcR,arcCx+arcR,arcCy+arcR);
+  ag.addColorStop(0,'#ffa62b');ag.addColorStop(1,'#ff6b5b');
+  x.strokeStyle=ag;
+  x.beginPath();x.arc(arcCx,arcCy,arcR,-Math.PI/2,-Math.PI/2+Math.PI*2*pct/100);x.stroke();
+  x.textAlign='center';
+  x.fillStyle='#2d2420';x.font='900 26px "DIN Alternate","PingFang SC",sans-serif';
+  x.textBaseline='middle';
+  x.fillText(pct+'%',arcCx,arcCy);
+  x.textBaseline='alphabetic';
+
+  // 右侧文案
+  x.textAlign='left';
+  x.fillStyle='#2d2420';x.font='900 25px "PingFang SC",sans-serif';
+  x.fillText('契合指数',pillX+150,pillY+52);
+  x.fillStyle='#a2958c';x.font='700 12px "PingFang SC",sans-serif';
+  x.fillText('FIT INDEX / 100',pillX+150,pillY+74);
+  x.fillStyle='#6b5d55';x.font='600 13px "PingFang SC",sans-serif';
+  var fitWord = pct>=88?'高度契合 · 表达方式几乎同频':(pct>=78?'相当契合 · 学习会顺很多':'有一定契合 · 值得先试试水');
+  x.fillText(fitWord,pillX+150,pillY+102);
+  // 右侧装饰点
+  for(var di=0;di<3;di++){
+    x.fillStyle=['#ffa62b','#ff6b5b','#9b6dff'][di];
+    x.beginPath();x.arc(IN_R-28-di*18,pillY+30,4.4,0,7);x.fill();
+  }
+  y+=pillH+24;
+
+  /* ---------- 四轴 ---------- */
+  Y.push({y:y,title:'四维认知坐标'});
+  y+=12;
+  x.textAlign='left';
+  x.fillStyle='#2d2420';x.font='900 17px "PingFang SC",sans-serif';
+  x.fillText('四维认知坐标',IN_L,y);
+  x.fillStyle='#b3a49a';x.font='700 10.5px "PingFang SC",sans-serif';
+  x.textAlign='right';x.fillText('COGNITIVE AXES',IN_R,y);x.textAlign='left';
+  y+=26;
+
+  var keys=['PS','SA','AP','SC'];
+  var names={PS:'音系敏感',SA:'结构解析',AP:'情感语用',SC:'社会语用'};
+  var enm={PS:'PHONOLOGY',SA:'STRUCTURE',AP:'AFFECT',SC:'SOCIOPRAGMA'};
+  var cols={PS:'#ff8a3d',SA:'#2ec4a6',AP:'#ffa62b',SC:'#9b6dff'};
+  keys.forEach(function(k,i){
+    var yy=y+i*42;
+    // 色点
+    x.fillStyle=cols[k];x.beginPath();x.arc(IN_L+5,yy-5,5,0,7);x.fill();
+    x.fillStyle='#4a3f38';x.font='800 15px "PingFang SC",sans-serif';
+    x.fillText(names[k],IN_L+18,yy);
+    x.fillStyle='#c9bdb4';x.font='700 9px "PingFang SC",sans-serif';
+    x.fillText(enm[k],IN_L+18,yy+13);
+    // 轨道
+    var barX=IN_L+150, barW=IN_W-150-56;
+    x.fillStyle='rgba(45,36,32,.06)';
+    roundRect(x,barX,yy-11,barW,11,5.5);x.fill();
+    var bw=Math.max(8,barW*R.pct[k]/100);
+    x.fillStyle=cols[k];
+    roundRect(x,barX,yy-11,bw,11,5.5);x.fill();
+    // 数值
+    x.fillStyle=cols[k];x.font='900 16px "DIN Alternate",sans-serif';
+    x.textAlign='right';x.fillText(R.pct[k]+'%',IN_R,yy);x.textAlign='left';
+  });
+  y+=4*42+2;
+
+  /* ---------- 学习类型 ---------- */
+  y+=18;
+  var TYX={
+    PS:{ic:'🎧',n:'声音先行者',en:'EAR-FIRST LEARNER'},
+    SA:{ic:'🧩',n:'结构搭建者',en:'SYSTEM BUILDER'},
+    AP:{ic:'💗',n:'感受捕捉者',en:'FEELING CATCHER'},
+    SC:{ic:'🌊',n:'分寸感知者',en:'NUANCE READER'}
+  };
+  var tt=TYX[R.dom]||TYX.AP;
+  var typePadT=26, typePadB=22, textX=IN_L+76, textW=IN_W-76-22;
+  var descLine='你的主导维度是「'+AXL[R.dom]+'」，这决定了你的最佳入手方式。';
+  x.font='600 13px "PingFang SC",sans-serif';
+  var descRows=wrapCount(x,descLine,textW);
+  var descH=descRows*20;
+  var typeH=typePadT+30+18+8+descH+typePadB-8;   // 名称30 + 英文18 + 间距 + 描述
+  typeH=Math.max(96,typeH);
+  x.fillStyle='#fff8ee';
+  roundRect(x,IN_L,y,IN_W,typeH,20);x.fill();
+  x.strokeStyle='rgba(255,166,43,.3)';x.lineWidth=1.5;
+  roundRect(x,IN_L,y,IN_W,typeH,20);x.stroke();
+  x.font='34px sans-serif';x.textAlign='left';x.textBaseline='middle';
+  x.fillText(tt.ic,IN_L+22,y+typeH/2);
+  x.textBaseline='alphabetic';
+  x.fillStyle='#2d2420';x.font='900 22px "PingFang SC",sans-serif';
+  x.fillText(tt.n,textX,y+typePadT+16);
+  x.fillStyle='#b3a49a';x.font='700 10.5px "PingFang SC",sans-serif';
+  x.fillText(tt.en,textX,y+typePadT+34);
+  x.fillStyle='#6b5d55';x.font='600 13px "PingFang SC",sans-serif';
+  wrapCleft(x,descLine,textX,y+typePadT+56,textW,20);
+  y+=typeH+22;
+
+  /* ---------- 不可直译词（双列） ---------- */
+  y+=10;
+  x.fillStyle='#2d2420';x.font='900 17px "PingFang SC",sans-serif';
+  x.textAlign='left';x.fillText('两个说不出来的词',IN_L,y);
+  x.fillStyle='#b3a49a';x.font='700 10.5px "PingFang SC",sans-serif';
+  x.textAlign='right';x.fillText('UNTRANSLATABLE',IN_R,y);x.textAlign='left';
+  y+=18;
+
+  var colGap=20, colW=(IN_W-colGap)/2, padW=18;
+  var wordInnerW=colW-padW*2;
+  // 先算两列各自需要多少行，取最大值作为统一高度
+  x.font='700 11.5px "PingFang SC",sans-serif';
+  var m1=wrapCount(x,w1[1],wordInnerW);
+  var m2=wrapCount(x,w2[1],wordInnerW);
+  x.font='600 12px "PingFang SC",sans-serif';
+  var d1=wrapCount(x,w1[2],wordInnerW);
+  var d2=wrapCount(x,w2[2],wordInnerW);
+  var maxM=Math.max(m1,m2), maxD=Math.max(d1,d2);
+  var bh=24+34+maxM*17+10+maxD*17+20;   // 标题 + 词 + 释义 + 间距 + 解释 + 底边距
+  bh=Math.max(120,bh);
+
+  [w1,w2].forEach(function(wd,i){
+    var bx=IN_L+i*(colW+colGap);
+    x.fillStyle=i===0?'#fff0f5':'#eafaf5';
+    roundRect(x,bx,y,colW,bh,18);x.fill();
+    x.strokeStyle=i===0?'rgba(255,107,91,.22)':'rgba(46,196,166,.25)';
+    x.lineWidth=1.5;
+    roundRect(x,bx,y,colW,bh,18);x.stroke();
+
+    var ty=y+34;
+    x.fillStyle=i===0?'#ff6b5b':'#1a9c85';
+    x.font='900 23px "PingFang SC",sans-serif';
+    x.fillText(wd[0],bx+padW,ty);
+
+    ty+=22;
+    x.fillStyle='#8a7c73';x.font='700 11.5px "PingFang SC",sans-serif';
+    var usedM=wrapCleft(x,wd[1],bx+padW,ty,wordInnerW,17);
+
+    ty+=usedM*17+10;
+    x.fillStyle='#6b5d55';x.font='600 12px "PingFang SC",sans-serif';
+    wrapCleft(x,wd[2],bx+padW,ty,wordInnerW,17);
+  });
+  y+=bh+22;
+
+  /* ---------- 次优语言 ---------- */
+  y+=10;
+  x.fillStyle='#2d2420';x.font='900 17px "PingFang SC",sans-serif';
+  x.fillText('也很接近的两种',IN_L,y);
+  x.fillStyle='#b3a49a';x.font='700 10.5px "PingFang SC",sans-serif';
+  x.textAlign='right';x.fillText('ALTERNATES',IN_R,y);x.textAlign='left';
+  y+=18;
+
+  var alts=R.ranked.slice(1,3);
+  alts.forEach(function(al,i){
+    var ay=y+i*50, rowH=46;
+    x.fillStyle='rgba(45,36,32,.035)';
+    roundRect(x,IN_L,ay,IN_W,rowH,14);x.fill();
+
+    // 国旗
+    x.font='20px sans-serif';x.textAlign='left';x.textBaseline='middle';
+    x.fillText(al.L.flag,IN_L+16,ay+rowH/2);
+    x.textBaseline='alphabetic';
+
+    // 中文名 + 英文名：英文按中文实际宽度动态定位，预留百分比空间
+    x.font='800 15px "PingFang SC",sans-serif';
+    var nameW=x.measureText(al.L.n).width;
+    x.fillStyle='#3a2f28';
+    x.fillText(al.L.n,IN_L+50,ay+29);
+    x.fillStyle='#b3a49a';x.font='600 10.5px "PingFang SC",sans-serif';
+    var enMaxW=IN_R-70-(IN_L+50+nameW+10);
+    var enTxt=al.L.en;
+    while(x.measureText(enTxt).width>enMaxW&&enTxt.length>3){
+      enTxt=enTxt.slice(0,-1);
+    }
+    if(enTxt!==al.L.en)enTxt=enTxt.slice(0,-1)+'…';
+    x.fillText(enTxt,IN_L+50+nameW+10,ay+29);
+
+    // 百分比
+    var ap=fitPct(al.d);
+    x.fillStyle='#2ec4a6';x.font='900 17px "DIN Alternate",sans-serif';
+    x.textAlign='right';x.fillText(ap+'%',IN_R-16,ay+30);x.textAlign='left';
+  });
+  y+=alts.length*50+14;
+
+  /* ---------- 七日路线（三条速览） ---------- */
+  y+=10;
+  x.fillStyle='#2d2420';x.font='900 17px "PingFang SC",sans-serif';
+  x.fillText('七日上手路线',IN_L,y);
+  x.fillStyle='#b3a49a';x.font='700 10.5px "PingFang SC",sans-serif';
+  x.textAlign='right';x.fillText('7-DAY PLAN',IN_R,y);x.textAlign='left';
+  y+=18;
+
+  var steps=[L.plan[0],L.plan[1],L.plan[4]].filter(Boolean);
+  var stepTextX=IN_L+66, stepTextW=IN_W-66;
+  x.font='600 13.5px "PingFang SC",sans-serif';
+  steps.forEach(function(st){
+    var rows=splitLines(x,st[1],stepTextW);
+    var rowH=rows.length*20;
+    var barH=Math.max(26,rowH);
+    x.fillStyle='#e6f0ff';
+    roundRect(x,IN_L,y,52,26,9);x.fill();
+    x.fillStyle='#2d6bb5';x.font='900 11px "PingFang SC",sans-serif';
+    x.textAlign='center';x.fillText(st[0],IN_L+26,y+18);x.textAlign='left';
+
+    x.fillStyle='#6b5d55';x.font='600 13.5px "PingFang SC",sans-serif';
+    rows.forEach(function(r,ri){x.fillText(r,stepTextX,y+17+ri*20);});
+    y+=barH+8;
+  });
+  y+=2;
+
+  /* ---------- 页脚 ---------- */
+  y+=14;
+  x.strokeStyle='rgba(45,36,32,.09)';x.beginPath();x.moveTo(IN_L,y);x.lineTo(IN_R,y);x.stroke();
+  y+=22;
+  x.textAlign='center';
+  // 小 logo 点
+  var dots=['#ff6b5b','#ffa62b','#2ec4a6','#9b6dff'];
+  dots.forEach(function(c,i){x.fillStyle=c;x.beginPath();x.arc(cx-33+i*22,y-5,4,0,7);x.fill();});
+  y+=16;
+  x.fillStyle='#8a7c73';x.font='700 13.5px "PingFang SC",sans-serif';
+  x.fillText('测测你的思维认知适合哪门语言',cx,y);
+  y+=16;
+  x.fillStyle='#c9bdb4';x.font='500 11px "PingFang SC",sans-serif';
+  x.fillText('语感坐标 · 原创自制 ｜ 结果仅供学习方向探索 · 不构成心理测评',cx,y);
+  x.textAlign='left';
+
+  // 底部预留呼吸空间
+  var finalH=y+28;
+  if(finalH<H){
+    // 内容比预估少，裁掉多余空白
+    var tmp=document.createElement('canvas');
+    tmp.width=W;tmp.height=finalH;
+    tmp.getContext('2d').drawImage(cv,0,0);
+    cv.width=W;cv.height=finalH;
+    cv.getContext('2d').drawImage(tmp,0,0);
+  }
+}
+
+/* 左对齐自动换行，最多 n 行 */
+/* 按宽度切行（中英混排都会正确处理），返回行数组 */
+function splitLines(ctx,text,maxW){
+  var rows=[],line='';
+  for(var i=0;i<text.length;i++){
+    var ch=text[i];
+    var t=line+ch;
+    if(ctx.measureText(t).width>maxW&&line){
+      rows.push(line);
+      line=ch;
+      // 避免标点出现在行首
+      if(/[，。、；：！？）」』】]/.test(ch)&&rows.length){
+        rows[rows.length-1]+=ch;
+        line='';
+      }
+    }else{
+      line=t;
+    }
+  }
+  if(line)rows.push(line);
+  return rows;
+}
+/* 只数行数，不绘制（需要先设好 ctx.font） */
+function wrapCount(ctx,text,maxW){
+  return splitLines(ctx,text,maxW).length;
+}
+/* 左对齐绘制并返回实际行数 */
+function wrapCleft(ctx,text,x,y,maxW,lh,maxLines){
+  var rows=splitLines(ctx,text,maxW);
+  if(maxLines&&rows.length>maxLines){
+    rows=rows.slice(0,maxLines);
+    rows[maxLines-1]=rows[maxLines-1].slice(0,-1)+'…';
+  }
+  rows.forEach(function(r,i){ctx.fillText(r,x,y+i*lh);});
+  return rows.length;
+}
+function wrapC(ctx,text,cx,y,maxW,lh){
+  var line='',arr=[];
+  for(var i=0;i<text.length;i++){
+    var t=line+text[i];
+    if(ctx.measureText(t).width>maxW&&line){arr.push(line);line=text[i];}
+    else line=t;
+  }
+  arr.push(line);
+  arr.forEach(function(s,i){ctx.fillText(s,cx,y+i*lh);});
+}
+function saveCard(){
+  var cv=$('shareCanvas');if(!cv)return;
+  try{
+    var a=document.createElement('a');
+    a.download='语感坐标-'+lastR.ranked[0].L.n+'.png';
+    a.href=cv.toDataURL('image/png');
+    a.click();
+    toast('图片已保存到下载文件夹');
+  }catch(e){toast('保存失败，可长按图片手动保存');}
+}
+function copyResult(){
+  if(!lastR)return;
+  var L=lastR.ranked[0].L,pct=fitPct(lastR.ranked[0].d);
+  var t='我的语感坐标：'+L.n+' '+L.flag+'（契合 '+pct+'%）\n'
+    +'「'+L.line+'」\n'
+    +'四维：'+AX.map(function(a){return a.n+' '+lastR.pct[a.k]+'%';}).join(' · ')+'\n'
+    +'最接近的还有：'+lastR.ranked.slice(1,4).map(function(x){return x.L.n;}).join('、')+'\n'
+    +'—— 语感坐标 · 测测你的思维认知适合哪门语言';
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(function(){toast('文案已复制');},function(){fb(t);});
+  }else fb(t);
+}
+function fb(t){
+  var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');toast('文案已复制');}catch(e){toast('复制失败');}
+  document.body.removeChild(ta);
+}
+function toast(m){
+  var t=$('toast');t.textContent=m;t.classList.add('on');
+  clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('on');},2200);
+}
+
+document.addEventListener('keydown',function(e){
+  if(!$('quiz').classList.contains('on'))return;
+  var k=e.key;
+  if(k>='1'&&k<='5'){pick(parseInt(k,10)-1);}
+  else if(k>='a'&&k<='e'){pick(k.charCodeAt(0)-97);}
+  else if(k>='A'&&k<='E'){pick(k.charCodeAt(0)-65);}
+  else if(k==='ArrowRight'){goNext();}
+  else if(k==='ArrowLeft'){goPrev();}
+});
+if('speechSynthesis' in window){window.speechSynthesis.getVoices();}
+renderResume();
+</script>
+</body>
+</html>
