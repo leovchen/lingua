@@ -1,0 +1,226 @@
+{
+  "ja": {
+    "name": "日语",
+    "voice": "ja-JP-NanamiNeural",
+    "files": [
+      "ja-0.mp3",
+      "ja-1.mp3",
+      "ja-2.mp3"
+    ],
+    "texts": [
+      "ありがとう",
+      "すみません",
+      "おすすめは何ですか"
+    ]
+  },
+  "ko": {
+    "name": "韩语",
+    "voice": "ko-KR-SunHiNeural",
+    "files": [
+      "ko-0.mp3",
+      "ko-1.mp3",
+      "ko-2.mp3"
+    ],
+    "texts": [
+      "감사합니다",
+      "잠시만요",
+      "이거 얼마예요"
+    ]
+  },
+  "fr": {
+    "name": "法语",
+    "voice": "fr-FR-DeniseNeural",
+    "files": [
+      "fr-0.mp3",
+      "fr-1.mp3",
+      "fr-2.mp3"
+    ],
+    "texts": [
+      "Bonjour",
+      "Merci beaucoup",
+      "L’addition, s’il vous plaît"
+    ]
+  },
+  "de": {
+    "name": "德语",
+    "voice": "de-DE-TanjaNeural",
+    "files": [
+      "de-0.mp3",
+      "de-1.mp3",
+      "de-2.mp3"
+    ],
+    "texts": [
+      "Guten Tag",
+      "Vielen Dank",
+      "Die Rechnung, bitte"
+    ]
+  },
+  "es": {
+    "name": "西班牙语",
+    "voice": "es-ES-ElviraNeural",
+    "files": [
+      "es-0.mp3",
+      "es-1.mp3",
+      "es-2.mp3"
+    ],
+    "texts": [
+      "Hola, ¿qué tal?",
+      "Muchas gracias",
+      "La cuenta, por favor"
+    ]
+  },
+  "it": {
+    "name": "意大利语",
+    "voice": "it-IT-ElsaNeural",
+    "files": [
+      "it-0.mp3",
+      "it-1.mp3",
+      "it-2.mp3"
+    ],
+    "texts": [
+      "Buongiorno",
+      "Grazie mille",
+      "Il conto, per favore"
+    ]
+  },
+  "pt": {
+    "name": "葡萄牙语",
+    "voice": "pt-PT-RaquelNeural",
+    "files": [
+      "pt-0.mp3",
+      "pt-1.mp3",
+      "pt-2.mp3"
+    ],
+    "texts": [
+      "Bom dia",
+      "Muito obrigado",
+      "A conta, por favor"
+    ]
+  },
+  "ru": {
+    "name": "俄语",
+    "voice": "ru-RU-SvetlanaNeural",
+    "files": [
+      "ru-0.mp3",
+      "ru-1.mp3",
+      "ru-2.mp3"
+    ],
+    "texts": [
+      "Здравствуйте",
+      "Спасибо большое",
+      "Счёт, пожалуйста"
+    ]
+  },
+  "ar": {
+    "name": "阿拉伯语",
+    "voice": "ar-SA-ZariyahNeural",
+    "files": [
+      "ar-0.mp3",
+      "ar-1.mp3",
+      "ar-2.mp3"
+    ],
+    "texts": [
+      "مرحبا",
+      "شكرا جزيلا",
+      "الحساب من فضلك"
+    ]
+  },
+  "th": {
+    "name": "泰语",
+    "voice": "th-TH-PremwadeeNeural",
+    "files": [
+      "th-0.mp3",
+      "th-1.mp3",
+      "th-2.mp3"
+    ],
+    "texts": [
+      "สวัสดี",
+      "ขอบคุณมาก",
+      "คิดเงินด้วย"
+    ]
+  },
+  "vi": {
+    "name": "越南语",
+    "voice": "vi-VN-HoaiMyNeural",
+    "files": [
+      "vi-0.mp3",
+      "vi-1.mp3",
+      "vi-2.mp3"
+    ],
+    "texts": [
+      "Xin chào",
+      "Cảm ơn nhiều",
+      "Tính tiền giúp"
+    ]
+  },
+  "fi": {
+    "name": "芬兰语",
+    "voice": "fi-FI-NooraNeural",
+    "files": [
+      "fi-0.mp3",
+      "fi-1.mp3",
+      "fi-2.mp3"
+    ],
+    "texts": [
+      "Hei",
+      "Kiitos paljon",
+      "Saisinko laskun"
+    ]
+  },
+  "nl": {
+    "name": "荷兰语",
+    "voice": "nl-NL-FennaNeural",
+    "files": [
+      "nl-0.mp3",
+      "nl-1.mp3",
+      "nl-2.mp3"
+    ],
+    "texts": [
+      "Goedendag",
+      "Hartelijk dank",
+      "De rekening, alstublieft"
+    ]
+  },
+  "tr": {
+    "name": "土耳其语",
+    "voice": "tr-TR-EmelNeural",
+    "files": [
+      "tr-0.mp3",
+      "tr-1.mp3",
+      "tr-2.mp3"
+    ],
+    "texts": [
+      "Merhaba",
+      "Çok teşekkürler",
+      "Hesap, lütfen"
+    ]
+  },
+  "id": {
+    "name": "印尼语",
+    "voice": "id-ID-GadisNeural",
+    "files": [
+      "id-0.mp3",
+      "id-1.mp3",
+      "id-2.mp3"
+    ],
+    "texts": [
+      "Selamat pagi",
+      "Terima kasih banyak",
+      "Minta bonnya"
+    ]
+  },
+  "fa": {
+    "name": "波斯语",
+    "voice": "fa-IR-DilaraNeural",
+    "files": [
+      "fa-0.mp3",
+      "fa-1.mp3",
+      "fa-2.mp3"
+    ],
+    "texts": [
+      "سلام",
+      "خیلی ممنون",
+      "صورت حساب لطفا"
+    ]
+  }
+}
