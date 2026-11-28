@@ -1086,25 +1086,67 @@ function drawRadar(pct){
   $('rRadar').innerHTML=s;
 }
 
-/* ---------- 语音播放（浏览器 SpeechSynthesis） ---------- */
-var LANGVOICE={'日语':'ja-JP','韩语':'ko-KR','法语':'fr-FR','德语':'de-DE','西班牙语':'es-ES','意大利语':'it-IT','葡萄牙语':'pt-PT','俄语':'ru-RU','阿拉伯语':'ar-SA','泰语':'th-TH','越南语':'vi-VN','芬兰语':'fi-FI','荷兰语':'nl-NL','土耳其语':'tr-TR','印尼语':'id-ID','波斯语':'fa-IR'};
-var curBtn=null;
+/* ---------- 语音播放：优先本地音频文件，失败降级浏览器 TTS ---------- */
+var LANGSHORT={'日语':'ja','韩语':'ko','法语':'fr','德语':'de','西班牙语':'es','意大利语':'it',
+  '葡萄牙语':'pt','俄语':'ru','阿拉伯语':'ar','泰语':'th','越南语':'vi','芬兰语':'fi',
+  '荷兰语':'nl','土耳其语':'tr','印尼语':'id','波斯语':'fa'};
+var LANGVOICE={'日语':'ja-JP','韩语':'ko-KR','法语':'fr-FR','德语':'de-DE','西班牙语':'es-ES',
+  '意大利语':'it-IT','葡萄牙语':'pt-PT','俄语':'ru-RU','阿拉伯语':'ar-SA','泰语':'th-TH',
+  '越南语':'vi-VN','芬兰语':'fi-FI','荷兰语':'nl-NL','土耳其语':'tr-TR','印尼语':'id-ID','波斯语':'fa-IR'};
+
+var AUDIO_BASE='audio/';
+var curBtn=null, curAudio=null;
+
+function stopAudio(){
+  if(curAudio){
+    try{curAudio.pause();}catch(e){}
+    curAudio=null;
+  }
+  if('speechSynthesis' in window){window.speechSynthesis.cancel();}
+  if(curBtn){curBtn.classList.remove('playing');curBtn=null;}
+}
+
 function speak(btn,i){
-  if(!('speechSynthesis' in window)){toast('当前浏览器不支持语音播放');return;}
-  window.speechSynthesis.cancel();
-  if(curBtn){curBtn.classList.remove('playing');}
-  var L=lastR.ranked[0].L;
-  var text=L.phr[i][0];
-  var u=new SpeechSynthesisUtterance(text);
-  u.lang=LANGVOICE[L.n]||'en-US';
-  u.rate=0.82;u.pitch=1;
-  var vs=window.speechSynthesis.getVoices();
-  var match=vs.filter(function(v){return v.lang&&v.lang.toLowerCase().indexOf(u.lang.split('-')[0])===0;})[0];
-  if(match)u.voice=match;
-  btn.classList.add('playing');curBtn=btn;
-  u.onend=function(){btn.classList.remove('playing');if(curBtn===btn)curBtn=null;};
-  u.onerror=function(){btn.classList.remove('playing');toast('这门语言的语音包可能未安装');};
-  window.speechSynthesis.speak(u);
+  var L=lastR&&lastR.ranked[0].L;
+  if(!L)return;
+
+  // 重复点击同一个按钮 = 停止
+  if(curBtn===btn&&btn.classList.contains('playing')){
+    stopAudio();
+    return;
+  }
+  stopAudio();
+
+  var short=LANGSHORT[L.n];
+  var src=short?AUDIO_BASE+short+'-'+i+'.mp3':null;
+
+  btn.classList.add('playing');
+  curBtn=btn;
+
+  function fallbackTTS(){
+    if(!('speechSynthesis' in window)){toast('语音文件加载失败');stopAudio();return;}
+    var u=new SpeechSynthesisUtterance(L.phr[i][0]);
+    u.lang=LANGVOICE[L.n]||'en-US';
+    u.rate=0.82;u.pitch=1;
+    var vs=window.speechSynthesis.getVoices();
+    var m=vs.filter(function(v){return v.lang&&v.lang.toLowerCase().indexOf(u.lang.split('-')[0])===0;})[0];
+    if(m)u.voice=m;
+    u.onend=function(){stopAudio();};
+    u.onerror=function(){stopAudio();toast('暂时无法播放，请检查网络');};
+    window.speechSynthesis.speak(u);
+  }
+
+  if(!src){fallbackTTS();return;}
+
+  var a=new Audio(src);
+  a.preload='auto';
+  curAudio=a;
+  a.onended=function(){if(curAudio===a)stopAudio();};
+  a.onerror=function(){if(curAudio===a){curAudio=null;fallbackTTS();}};
+  var pr=a.play();
+  if(pr&&pr.catch){
+    pr.catch(function(){ if(curAudio===a){curAudio=null;fallbackTTS();} });
+  }
 }
 
 /* ---------- 分享卡片（Canvas） ---------- */
