@@ -177,14 +177,25 @@ h1 .hl::after{content:"";position:absolute;left:-2px;right:-2px;bottom:2px;heigh
 .cell .v{font-weight:800;color:var(--ink);line-height:1.5}
 
 .radarwrap{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-.radar{width:210px;max-width:100%;flex:none;margin:0 auto}
+.radar{width:264px;max-width:100%;flex:none;margin:0 auto}
 .leg{flex:1;min-width:150px;display:flex;flex-direction:column;gap:9px}
 .lg{display:grid;grid-template-columns:14px 1fr auto;gap:8px;align-items:center;font-size:12px}
 .lg .dot{width:9px;height:9px;border-radius:50%;justify-self:center}
 .lg .nm{font-weight:700;color:var(--ink2)}
+.lg .req{font-style:normal;font-weight:800;font-size:10.5px;color:var(--mute);margin-left:7px;letter-spacing:.01em;opacity:.9}
 .lg .vl{font-weight:900;font-family:var(--num);font-size:14px}
-.lgbar{grid-column:2/4;height:5px;border-radius:4px;background:rgba(45,36,32,.07);overflow:hidden;margin-top:-4px}
-.lgbar i{display:block;height:100%;border-radius:4px;width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.lgbar{grid-column:2/4;position:relative;height:6px;border-radius:4px;background:rgba(45,36,32,.07);margin-top:-4px}
+.lgbar>i{display:block;height:100%;border-radius:4px;width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.lgbar>.tgt{position:absolute;top:-4px;height:14px;width:0;border-left:2px dashed rgba(45,36,32,.45);transform:translateX(-1px);pointer-events:none}
+.lgbar>.tgt::after{content:"";position:absolute;left:-4px;bottom:-2px;width:6px;height:2px;background:rgba(45,36,32,.45);border-radius:1px}
+
+.radarkey{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px;padding-top:13px;border-top:1px dashed var(--line);font-size:11.5px;font-weight:700;color:var(--mute)}
+.radarkey .kk{display:inline-flex;align-items:center;gap:6px}
+.radarkey .sw{width:16px;height:9px;border-radius:3px;flex:none}
+.radarkey .sw.solid{background:linear-gradient(90deg,#ff6b5b,#ffa62b)}
+.radarkey .sw.dash{background:repeating-linear-gradient(90deg,rgba(45,36,32,.45) 0 3px,transparent 3px 6px)}
+.radarkey .ov{margin-left:auto;font-weight:900;color:var(--ink);font-size:13px}
+.radarkey .ov b{font-family:var(--num);font-size:16px;color:var(--grape)}
 
 .typebox{display:flex;gap:13px;align-items:center}
 .typeico{width:50px;height:50px;flex:none;border-radius:16px;display:grid;place-items:center;font-size:22px;background:linear-gradient(140deg,#fff2d9,#ffe0e6);box-shadow:inset 0 1px 0 #fff}
@@ -273,7 +284,7 @@ details .ref{font-size:10.5px;color:var(--faint);line-height:1.9;margin-top:9px}
   .qcard{padding:22px 17px 18px}
   .acts{grid-template-columns:1fr}
   .shareacts{flex-direction:column}
-  .radar{width:190px}
+  .radar{width:200px}
   .fact{font-size:11.5px;padding:7px 12px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -431,6 +442,11 @@ details .ref{font-size:10.5px;color:var(--faint);line-height:1.9;margin-top:9px}
   <div class="sec-title" style="--tb:#f0e9ff"><span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l8 5v8l-8 5-8-5V8l8-5z" stroke="#9b6dff" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 12l8-4M12 12v9M12 12L4 8" stroke="#9b6dff" stroke-width="1.8"/></svg></span><span class="t">你的四维坐标</span><span class="e">Profile</span></div>
   <div class="card">
     <div class="radarwrap"><svg class="radar" id="rRadar" viewBox="0 0 240 240"></svg><div class="leg" id="rLegend"></div></div>
+    <div class="radarkey">
+      <span class="kk"><span class="sw solid"></span>你的剖面</span>
+      <span class="kk"><span class="sw dash"></span>这门语言的要求</span>
+      <span class="ov">剖面重合度 <b id="rOverlap">--</b></span>
+    </div>
   </div>
 
   <div class="sec-title" style="--tb:#e6f0ff"><span class="ic"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="#4a9df0" stroke-width="2.2"/><path d="M4 20c0-3.6 3.6-6 8-6s8 2.4 8 6" stroke="#4a9df0" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="t">你的学习类型</span><span class="e">Learner Type</span></div>
@@ -1020,10 +1036,18 @@ function render(R){
 
   $('rCard').innerHTML=L.card.map(function(c){return '<div class="cell"><span class="k">'+c[0]+'</span><span class="v">'+c[1]+'</span></div>';}).join('');
 
-  drawRadar(R.pct);
+  drawRadar(R.pct,LA);
   $('rLegend').innerHTML=AX.map(function(a){
-    return '<div class="lg"><span class="dot" style="background:'+a.c+'"></span><span class="nm">'+a.n+'</span><span class="vl" style="color:'+a.c+'">'+R.pct[a.k]+'%</span><div class="lgbar"><i data-w="'+R.pct[a.k]+'" style="background:'+a.c+'"></i></div></div>';
+    return '<div class="lg"><span class="dot" style="background:'+a.c+'"></span>'
+      +'<span class="nm">'+a.n+'<i class="req">需 '+LA[a.k]+'%</i></span>'
+      +'<span class="vl" style="color:'+a.c+'">'+R.pct[a.k]+'%</span>'
+      +'<div class="lgbar"><i data-w="'+R.pct[a.k]+'" style="background:'+a.c+'"></i>'
+      +'<span class="tgt" style="left:'+LA[a.k]+'%"></span></div></div>';
   }).join('');
+  /* 剖面重合度：把两组剖面各自归一视为分布，用直方图交集衡量重叠比例 */
+  var ov=0;
+  ['PS','SA','AP','SC'].forEach(function(k){ov+=Math.min(R.pct[k]/100,LA[k]/100);});
+  $('rOverlap').textContent=Math.round(ov*100)+'%';
   setTimeout(function(){var es=document.querySelectorAll('.lgbar i');for(var i=0;i<es.length;i++)es[i].style.width=es[i].getAttribute('data-w')+'%';},200);
 
   // 学习类型
@@ -1065,24 +1089,50 @@ function render(R){
   setTimeout(function(){drawCard(L,R,pct);},80);
 }
 
-function drawRadar(pct){
+function drawRadar(pct,need){
   var cx=120,cy=120,Rr=82;
   var pts=[[0,-1],[1,0],[0,1],[-1,0]];
-  var s='';
-  [0.25,0.5,0.75,1].forEach(function(t){
-    s+='<polygon points="'+pts.map(function(p){return (cx+p[0]*Rr*t)+','+(cy+p[1]*Rr*t);}).join(' ')+'" fill="none" stroke="rgba(45,36,32,.08)" stroke-width="1"/>';
-  });
-  pts.forEach(function(p){s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+p[0]*Rr)+'" y2="'+(cy+p[1]*Rr)+'" stroke="rgba(45,36,32,.07)"/>';});
   var keys=['PS','SA','AP','SC'];
-  var dp=keys.map(function(k,i){var t=pct[k]/100;return (cx+pts[i][0]*Rr*t)+','+(cy+pts[i][1]*Rr*t);}).join(' ');
+  // 自适应刻度：上限≈两组剖面的峰值，让图形尽量撑满半径又不溢出
+  var mv=40;
+  keys.forEach(function(k){mv=Math.max(mv,pct[k]||0,need?need[k]:0);});
+  mv=Math.ceil(mv/5)*5;
+  var s='';
+  // 网格环
+  [0.25,0.5,0.75,1].forEach(function(t){
+    s+='<polygon points="'+pts.map(function(p){return (cx+p[0]*Rr*t)+','+(cy+p[1]*Rr*t);}).join(' ')+'" fill="none" stroke="rgba(45,36,32,.075)" stroke-width="1"/>';
+  });
+  pts.forEach(function(p){s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+p[0]*Rr)+'" y2="'+(cy+p[1]*Rr)+'" stroke="rgba(45,36,32,.06)"/>';});
+
+  // ① 你的剖面（实心面积）
+  var dp=keys.map(function(k,i){var t=pct[k]/mv;return (cx+pts[i][0]*Rr*t)+','+(cy+pts[i][1]*Rr*t);}).join(' ');
   s+='<polygon points="'+dp+'" fill="url(#radarFill)" stroke="#ff6b5b" stroke-width="2" stroke-linejoin="round"/>';
-  s+='<defs><radialGradient id="radarFill"><stop stop-color="#ff6b5b" stop-opacity=".35"/><stop offset="1" stop-color="#ffa62b" stop-opacity=".12"/></radialGradient></defs>';
+
+  // ② 这门语言的要求（虚线环）
+  if(need){
+    var np=keys.map(function(k,i){var t=Math.min(1,need[k]/mv);return (cx+pts[i][0]*Rr*t)+','+(cy+pts[i][1]*Rr*t);}).join(' ');
+    s+='<polygon points="'+np+'" fill="none" stroke="rgba(45,36,32,.52)" stroke-width="1.7" stroke-dasharray="5 4" stroke-linejoin="round"/>';
+    keys.forEach(function(k,i){
+      var t=Math.min(1,need[k]/mv),x=cx+pts[i][0]*Rr*t,y=cy+pts[i][1]*Rr*t;
+      s+='<circle cx="'+x+'" cy="'+y+'" r="3.2" fill="#fff" stroke="rgba(45,36,32,.55)" stroke-width="1.6"/>';
+    });
+    // 差距连线：从你的点连到要求点，一眼看出哪条轴差得多
+    keys.forEach(function(k,i){
+      var t1=pct[k]/mv,t2=Math.min(1,need[k]/mv);
+      if(Math.abs(need[k]-pct[k])<3)return;
+      s+='<line x1="'+(cx+pts[i][0]*Rr*t1)+'" y1="'+(cy+pts[i][1]*Rr*t1)+'" x2="'+(cx+pts[i][0]*Rr*t2)+'" y2="'+(cy+pts[i][1]*Rr*t2)+'" stroke="rgba(45,36,32,.2)" stroke-width="1" stroke-dasharray="2 3"/>';
+    });
+  }
+
+  s+='<defs><radialGradient id="radarFill"><stop stop-color="#ff6b5b" stop-opacity=".32"/><stop offset="1" stop-color="#ffa62b" stop-opacity=".14"/></radialGradient></defs>';
   keys.forEach(function(k,i){
-    var t=pct[k]/100,x=cx+pts[i][0]*Rr*t,y=cy+pts[i][1]*Rr*t;
-    s+='<circle cx="'+x+'" cy="'+y+'" r="4" fill="'+AXC[k]+'" stroke="#fff" stroke-width="2"/>';
+    var t=pct[k]/mv,x=cx+pts[i][0]*Rr*t,y=cy+pts[i][1]*Rr*t;
+    s+='<circle cx="'+x+'" cy="'+y+'" r="4.2" fill="'+AXC[k]+'" stroke="#fff" stroke-width="2"/>';
   });
   var lb=[['音系',120,28],['结构',216,124],['语用',120,220],['社会',24,124]];
   lb.forEach(function(l){s+='<text x="'+l[1]+'" y="'+l[2]+'" text-anchor="middle" font-size="10.5" fill="#a2958c" font-weight="700" font-family="sans-serif">'+l[0]+'</text>';});
+  // 刻度说明，避免读者以为是 0–100 满格
+  s+='<text x="120" y="236" text-anchor="middle" font-size="8.5" fill="#c9bdb4" font-weight="700" font-family="sans-serif">SCALE 0–'+mv+'%</text>';
   $('rRadar').innerHTML=s;
 }
 
@@ -1195,7 +1245,7 @@ function drawCard(L,R,pct){
   var H_EST = 40 + HEAD + 26 + (lineRows*LINE_H+56)
             + 30 + 110          // 三句实用语
             + 30 + 168          // 契合指数圆环块
-            + 30 + 210          // 四轴
+            + 30 + 252          // 四轴（含语言要求虚线刻度与重合度）
             + 30 + 132          // 学习类型
             + 30 + 190          // 不可直译词（双列）
             + 30 + 118          // 次优
@@ -1351,26 +1401,138 @@ function drawCard(L,R,pct){
   var names={PS:'音系敏感',SA:'结构解析',AP:'情感语用',SC:'社会语用'};
   var enm={PS:'PHONOLOGY',SA:'STRUCTURE',AP:'AFFECT',SC:'SOCIOPRAGMA'};
   var cols={PS:'#ff8a3d',SA:'#2ec4a6',AP:'#ffa62b',SC:'#9b6dff'};
-  keys.forEach(function(k,i){
-    var yy=y+i*42;
-    // 色点
-    x.fillStyle=cols[k];x.beginPath();x.arc(IN_L+5,yy-5,5,0,7);x.fill();
-    x.fillStyle='#4a3f38';x.font='800 15px "PingFang SC",sans-serif';
-    x.fillText(names[k],IN_L+18,yy);
-    x.fillStyle='#c9bdb4';x.font='700 9px "PingFang SC",sans-serif';
-    x.fillText(enm[k],IN_L+18,yy+13);
-    // 轨道
-    var barX=IN_L+150, barW=IN_W-150-56;
-    x.fillStyle='rgba(45,36,32,.06)';
-    roundRect(x,barX,yy-11,barW,11,5.5);x.fill();
-    var bw=Math.max(8,barW*R.pct[k]/100);
-    x.fillStyle=cols[k];
-    roundRect(x,barX,yy-11,bw,11,5.5);x.fill();
-    // 数值
-    x.fillStyle=cols[k];x.font='900 16px "DIN Alternate",sans-serif';
-    x.textAlign='right';x.fillText(R.pct[k]+'%',IN_R,yy);x.textAlign='left';
+  var LNA={};
+  keys.forEach(function(k){LNA[k]=Math.round(L.a[k]);});
+  // 剖面重合度（与页面同算法：两组剖面归一后直方图交叠）
+  var ovRaw=0;
+  keys.forEach(function(k){ovRaw+=Math.min(R.pct[k]/100,LNA[k]/100);});
+  var OV=Math.round(ovRaw*100);
+
+  // 自适应刻度：与页面雷达图同一规则，保证两处比例一致
+  var mv=40;
+  keys.forEach(function(k){mv=Math.max(mv,R.pct[k],LNA[k]);});
+  mv=Math.ceil(mv/5)*5;
+
+  /* 雷达图几何 */
+  var RCX=IN_L+106, RCY=y+104, RR=82;
+  var pts=[[0,-1],[1,0],[0,1],[-1,0]];
+  function rPath(vals){
+    x.beginPath();
+    keys.forEach(function(k,i){
+      var t=Math.min(1,(vals[k]||0)/mv);
+      var px=RCX+pts[i][0]*RR*t, py=RCY+pts[i][1]*RR*t;
+      if(i===0)x.moveTo(px,py);else x.lineTo(px,py);
+    });
+    x.closePath();
+  }
+  // 网格环
+  [0.25,0.5,0.75,1].forEach(function(t){
+    x.beginPath();
+    pts.forEach(function(p,i){
+      var px=RCX+p[0]*RR*t, py=RCY+p[1]*RR*t;
+      if(i===0)x.moveTo(px,py);else x.lineTo(px,py);
+    });
+    x.closePath();
+    x.strokeStyle='rgba(45,36,32,.075)';x.lineWidth=1;x.stroke();
   });
-  y+=4*42+2;
+  // 轴线
+  pts.forEach(function(p){
+    x.beginPath();x.moveTo(RCX,RCY);x.lineTo(RCX+p[0]*RR,RCY+p[1]*RR);
+    x.strokeStyle='rgba(45,36,32,.06)';x.lineWidth=1;x.stroke();
+  });
+
+  // ① 你的剖面
+  var rg=x.createLinearGradient(RCX-RR,RCY-RR,RCX+RR,RCY+RR);
+  rg.addColorStop(0,'rgba(255,107,91,.34)');rg.addColorStop(1,'rgba(255,166,43,.18)');
+  rPath(R.pct); x.fillStyle=rg; x.fill();
+  x.strokeStyle='#ff6b5b';x.lineWidth=2.4;x.lineJoin='round';x.stroke();
+
+  // ② 这门语言的要求（虚线）
+  rPath(LNA);
+  x.save();
+  x.setLineDash([6,4]);x.strokeStyle='rgba(45,36,32,.5)';x.lineWidth=1.9;
+  x.stroke();x.restore();
+
+  // ③ 差距连线（哪条轴差得多一眼看出）
+  keys.forEach(function(k,i){
+    if(Math.abs(LNA[k]-R.pct[k])<3)return;
+    var t1=Math.min(1,R.pct[k]/mv), t2=Math.min(1,LNA[k]/mv);
+    x.save();
+    x.setLineDash([2,3]);x.strokeStyle='rgba(45,36,32,.2)';x.lineWidth=1;
+    x.beginPath();
+    x.moveTo(RCX+pts[i][0]*RR*t1,RCY+pts[i][1]*RR*t1);
+    x.lineTo(RCX+pts[i][0]*RR*t2,RCY+pts[i][1]*RR*t2);
+    x.stroke();x.restore();
+  });
+
+  // ④ 要求点（空心）+ 你的点（实心）
+  keys.forEach(function(k,i){
+    var t2=Math.min(1,LNA[k]/mv);
+    x.beginPath();x.arc(RCX+pts[i][0]*RR*t2,RCY+pts[i][1]*RR*t2,3.4,0,7);
+    x.fillStyle='#fff';x.fill();
+    x.strokeStyle='rgba(45,36,32,.55)';x.lineWidth=1.6;x.stroke();
+  });
+  keys.forEach(function(k,i){
+    var t1=Math.min(1,R.pct[k]/mv);
+    x.beginPath();x.arc(RCX+pts[i][0]*RR*t1,RCY+pts[i][1]*RR*t1,5,0,7);
+    x.fillStyle=cols[k];x.fill();
+    x.strokeStyle='#fff';x.lineWidth=2.2;x.stroke();
+  });
+
+  // 轴标签
+  x.font='800 11px "PingFang SC",sans-serif';
+  x.fillStyle='#8d8079';x.textAlign='center';
+  x.fillText('音系',RCX,RCY-RR-16);
+  x.fillText('语用',RCX,RCY+RR+22);
+  x.textAlign='left';
+  x.fillText('结构',RCX+RR+6,RCY+4);
+  x.textAlign='right';
+  x.fillText('社会',RCX-RR-6,RCY+4);
+  x.textAlign='left';
+  x.fillStyle='#d3c8bf';x.font='800 8.5px "DIN Alternate",sans-serif';
+  x.fillText('SCALE 0–'+mv+'%',IN_L,y+6);
+
+  /* 右侧：四轴读数 */
+  var lx=IN_L+250, vx=IN_R;
+  keys.forEach(function(k,i){
+    var yy=y+40+i*44;
+    x.fillStyle=cols[k];x.beginPath();x.arc(lx+4,yy-4,4.6,0,7);x.fill();
+    x.fillStyle='#4a3f38';x.font='800 14px "PingFang SC",sans-serif';
+    x.fillText(names[k],lx+16,yy);
+    x.fillStyle='#c9bdb4';x.font='700 8.5px "PingFang SC",sans-serif';
+    x.fillText(enm[k],lx+16,yy+12);
+    x.fillStyle=cols[k];x.font='900 18px "DIN Alternate",sans-serif';
+    x.textAlign='right';x.fillText(R.pct[k]+'%',vx,yy+4);
+    var gs=R.pct[k]-LNA[k];
+    x.fillStyle=gs<0?'#c99a4a':'#8fa8a0';x.font='800 9px "PingFang SC",sans-serif';
+    x.fillText('需 '+LNA[k]+'% · '+(gs<0?'差':'超')+Math.abs(gs),vx,yy+16);
+    x.textAlign='left';
+  });
+
+  /* 重合度条 */
+  var ovY=y+222, ovH=62;
+  x.fillStyle='#faf5ff';
+  roundRect(x,IN_L,ovY,IN_W,ovH,14);x.fill();
+  x.strokeStyle='rgba(155,109,255,.22)';x.lineWidth=1.2;
+  roundRect(x,IN_L,ovY,IN_W,ovH,14);x.stroke();
+  // 第一行：标题 + 百分比
+  x.textAlign='left';
+  x.fillStyle='#6b5d55';x.font='800 12px "PingFang SC",sans-serif';
+  x.fillText('剖面重合度',IN_L+18,ovY+24);
+  x.fillStyle='#c3b5d8';x.font='800 8.5px "PingFang SC",sans-serif';
+  x.fillText('PROFILE OVERLAP',IN_L+88,ovY+24);
+  x.textAlign='right';
+  x.fillStyle='#9b6dff';x.font='900 19px "DIN Alternate",sans-serif';
+  x.fillText(OV+'%',IN_R-18,ovY+26);
+  x.textAlign='left';
+  // 第二行：通栏进度
+  var pbX=IN_L+18, pbW=IN_W-36;
+  x.fillStyle='rgba(45,36,32,.07)';
+  roundRect(x,pbX,ovY+36,pbW,7,3.5);x.fill();
+  x.fillStyle='#9b6dff';
+  roundRect(x,pbX,ovY+36,Math.max(8,pbW*OV/100),7,3.5);x.fill();
+
+  y+=296;
 
   /* ---------- 学习类型 ---------- */
   y+=18;
