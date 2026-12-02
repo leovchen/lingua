@@ -1022,14 +1022,20 @@ function render(R){
       + '</div>';
   });
 
-  // ③ 反向提示：最不匹配的一轴，保持诚实
-  var worst=anchorSorted[0];
+  // ③ 反向提示：取「你得分最低的轴」，而不是「这门语言要求最高的轴」
+  //    weakOne 已经在上面由 mineSorted 算出，这里直接复用，避免两处口径不一致。
+  var worst=weakOne;
   if(worst){
-    var wgap=Math.abs(P[worst]-LA[worst]);
-    if(P[worst]<LA[worst]){
-      wh+='<div class="why-warn"><span class="ww-ic">!</span><span><b>这门语言最吃的一轴，恰好是你最弱的一轴</b>：它对<b>'+AX[axOf[worst]].n+'</b>的要求是 '+LA[worst]+'%，你是 '+P[worst]+'%（差 '+wgap+'）。这不会阻止你学成，但前期要在这块额外补练习。</span></div>';
+    var wgap=LA[worst]-P[worst];            // 语言要求 - 你的得分，正数才代表真的有缺口
+    var wname=AX[axOf[worst]].n;
+    if(wgap>0){
+      // 只有当最弱轴恰好也是语言最吃重的轴时，才说「恰好」，否则不夸大
+      var lead=(worst===anchorSorted[0])
+        ? '<b>这门语言最吃的一轴，恰好就是你最弱的一轴</b>'
+        : '<b>你最弱的一轴，这门语言也有要求</b>';
+      wh+='<div class="why-warn"><span class="ww-ic">!</span><span>'+lead+'：<b>'+wname+'</b>，你是 '+P[worst]+'%，'+L.n+'需要 '+LA[worst]+'%（差 '+wgap+'）。这不会阻止你学成，但前期要在这块额外补练习。</span></div>';
     }else{
-      wh+='<div class="why-warn"><span class="ww-ic">!</span><span><b>你在这门语言最看重的一轴上明显偏强</b>：它对<b>'+AX[axOf[worst]].n+'</b>的要求是 '+LA[worst]+'%，你有 '+P[worst]+'%。这是你的优势，但也要注意别只靠这一轴，其他维度同样会影响进度。</span></div>';
+      wh+='<div class="why-warn"><span class="ww-ic">!</span><span><b>你最弱的一轴是'+wname+'</b>（'+P[worst]+'%），不过'+L.n+'对它只要求 '+LA[worst]+'%，暂时不构成障碍。</span></div>';
     }
   }
   $('rWhy').innerHTML=wh;
